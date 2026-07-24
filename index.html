@@ -1,0 +1,736 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>The Witch's Apothecary — A Korean Shamanic Noir</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%90%88%E2%80%8D%E2%AC%9B%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Walk into the abyss inside another person's heart. Brew a medicine to save them, or a poison to break them — and decide your own fate. A Korean shamanic noir.">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Hanken+Grotesk:wght@300;400;500;700&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#929095",
+                        "on-background": "#e3e1ef",
+                        "surface-tint": "#c8c5cd",
+                        "secondary": "#eac166",
+                        "primary-fixed": "#e4e1e9",
+                        "on-tertiary": "#342c49",
+                        "surface-container-highest": "#34343f",
+                        "on-secondary-fixed": "#251a00",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#292934",
+                        "surface-bright": "#383843",
+                        "surface": "#12121c",
+                        "on-tertiary-fixed-variant": "#4b4260",
+                        "on-primary-fixed": "#1b1b20",
+                        "on-primary": "#303036",
+                        "tertiary-fixed": "#eaddff",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "primary-fixed-dim": "#c8c5cd",
+                        "primary-container": "#0a0a0f",
+                        "on-error": "#690005",
+                        "background": "#12121c",
+                        "secondary-fixed": "#ffdf9c",
+                        "on-primary-container": "#7a797f",
+                        "primary": "#c8c5cd",
+                        "tertiary": "#cdc1e5",
+                        "surface-dim": "#12121c",
+                        "surface-container": "#1f1f29",
+                        "secondary-container": "#785a00",
+                        "on-tertiary-container": "#7f7496",
+                        "inverse-primary": "#5f5d64",
+                        "inverse-on-surface": "#302f3a",
+                        "tertiary-container": "#0e0621",
+                        "surface-variant": "#34343f",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e3e1ef",
+                        "inverse-surface": "#e3e1ef",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#cdc1e5",
+                        "secondary-fixed-dim": "#eac166",
+                        "on-surface-variant": "#c8c5cb",
+                        "on-secondary-container": "#fdd376",
+                        "on-tertiary-fixed": "#1f1732",
+                        "surface-container-low": "#1b1b25",
+                        "on-secondary": "#3f2e00",
+                        "surface-container-lowest": "#0d0d17",
+                        "outline-variant": "#47464b",
+                        "on-primary-fixed-variant": "#47464c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "8rem",
+                        "hairline": "1px",
+                        "element-gap": "1.5rem",
+                        "margin-page": "4rem",
+                        "gutter": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["Libre Caslon Text"],
+                        "headline-sm": ["Libre Caslon Text"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.2em", "fontWeight": "500" }],
+                        "headline-md": ["28px", { "lineHeight": "1.3", "letterSpacing": "0.1em", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "0.15em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "300" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.02em", "fontWeight": "300" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #000000;
+            color: #e3e1ef;
+            overflow-x: hidden;
+        }
+        .najeon-glow {
+            text-shadow: 0 0 10px rgba(205, 193, 229, 0.4), 0 0 20px rgba(234, 193, 102, 0.2);
+        }
+        .hairline-separator {
+            background: linear-gradient(90deg, transparent, #c8a24a 50%, transparent);
+            height: 1px;
+            width: 100%;
+        }
+        .kr {
+            font-family: 'Noto Serif KR', serif;
+            font-weight: 400;
+        }
+        .card-container {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-container:hover {
+            transform: translateY(-10px);
+        }
+        /* Offset anchor targets so the fixed header never covers a section heading */
+        section[id] {
+            scroll-margin-top: 6rem;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .card-container, .animate-bounce { transition: none; animation: none; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-secondary/30 relative">
+<!-- Najeon Background Pattern -->
+<div class="fixed inset-0 -z-10 h-full w-full bg-center bg-no-repeat" style="background-image: url('img/bg-najeon.jpg'); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed; background-color: #000000;">
+<!-- Dark overlay to ensure content legibility while keeping the glow -->
+<div class="absolute inset-0 bg-black/70"></div>
+</div>
+<!-- Falling shell shards -->
+<canvas id="najeon-fall" class="fixed inset-0 w-full h-full pointer-events-none z-40" aria-hidden="true"></canvas>
+<!-- Sound toggle -->
+<button id="sound-toggle" type="button" aria-pressed="false" class="fixed bottom-6 right-6 z-[70] flex items-center gap-2 px-4 py-2 border border-secondary/40 bg-black/70 backdrop-blur-sm text-secondary font-label-caps text-label-caps hover:border-secondary transition-colors">
+<svg id="sound-icon-off" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M17 9l4 6M21 9l-4 6"></path>
+</svg>
+<svg id="sound-icon-on" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M17 8.5a5 5 0 010 7M20 6a9 9 0 010 12"></path>
+</svg>
+<span id="sound-label">SOUND OFF</span>
+</button>
+<!-- TopNavBar -->
+<header class="fixed top-0 z-[60] w-full border-b border-secondary/30 bg-black/80 backdrop-blur-sm">
+<nav class="flex justify-between items-center w-full px-6 md:px-margin-page py-6 max-w-[1200px] mx-auto">
+<a href="#top" class="font-headline-md text-headline-sm lg:text-headline-md tracking-widest text-secondary whitespace-nowrap">
+                THE WITCH'S APOTHECARY
+            </a>
+<div class="hidden md:flex items-center gap-x-6 lg:gap-x-10">
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#the-abyss">THE ABYSS</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#the-loop">THE LOOP</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#the-choice">THE CHOICE</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#the-roots">THE ROOTS</a>
+</div>
+</nav>
+</header>
+<main class="relative z-10" id="top">
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col items-center justify-center pt-32 pb-section-gap relative">
+<div class="w-full max-w-[1320px] px-6 md:px-margin-page relative">
+<!-- Centerpiece Illustration -->
+<div class="flex justify-center -mx-6 md:-mx-margin-page mb-8 relative z-10 [mask-image:radial-gradient(ellipse_62%_66%_at_50%_46%,black_30%,rgba(0,0,0,0.55)_58%,transparent_82%)] [-webkit-mask-image:radial-gradient(ellipse_62%_66%_at_50%_46%,black_30%,rgba(0,0,0,0.55)_58%,transparent_82%)] drop-shadow-[0_0_60px_rgba(205,193,225,0.25)]">
+<img alt="A witch in black robes kneels among crystal shards, one hand cupping a fragment of light, the other reaching toward a great shadow cat" class="w-full h-auto max-h-[84vh] object-contain mix-blend-screen [filter:saturate(1.45)_contrast(1.15)_brightness(1.18)]" src="img/hero.jpg">
+</div>
+<div class="text-center space-y-6">
+<h1 class="font-headline-lg text-headline-lg najeon-glow tracking-[0.2em] text-on-background">
+                        THE WITCH'S APOTHECARY
+</h1>
+<p class="kr text-secondary opacity-90 text-headline-sm tracking-[0.35em]">마녀의 약방</p>
+<div class="w-32 h-[1px] bg-secondary/50 mx-auto"></div>
+<p class="max-w-2xl mx-auto font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Walk into the abyss inside another person's heart. Dig out the one thing they buried
+                        deepest — and brew it into a medicine, or a poison. Save them, or break them.
+                        Either way, the choice decides your own fate too.
+                    </p>
+<div class="space-y-1.5">
+<p class="font-label-caps text-label-caps text-secondary/90">A KOREAN SHAMANIC NOIR</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant/60">A VISUAL NOVEL · CHOICES SHAPE FATE</p>
+</div>
+</div>
+</div>
+<!-- Animated Down Arrow -->
+<a href="#the-abyss" aria-label="Scroll to the story" class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer">
+<svg class="w-8 h-8 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 5l6 6 6-6"></path><path d="M6 13l6 6 6-6"></path>
+</svg>
+</a>
+</section>
+<!-- Divider -->
+<div class="max-w-[800px] mx-auto px-6 md:px-margin-page">
+<div class="hairline-separator"></div>
+</div>
+<!-- The Abyss — world & witch -->
+<section id="the-abyss" class="py-24 md:py-section-gap px-6 md:px-margin-page max-w-[900px] mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-secondary tracking-widest mb-4">ONE WHO WALKS THE ABYSS</h2>
+<p class="kr font-label-caps text-label-caps text-on-surface-variant tracking-[0.3em]">심연을 걷는 자</p>
+</div>
+<div class="space-y-8 font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<p>
+                        You are a witch who keeps an apothecary down a back-alley of Neo Seoul. They come to you
+                        when the hospitals and the shamans have given up — something strange has started happening
+                        to them, and no one can say why. You can. It means their abyss has begun to overflow:
+                        the buried underworld every person carries and never dares to walk.
+                        Grief and shame, laid out as ruins.
+                    </p>
+<p>
+                        Taking guests is the price you pay. Each one is a stone set across dark water, and you are
+                        crossing to someone waiting on the far side — someone you lost, whom you will not name.
+                        You do not save your guests. You cross them.
+                    </p>
+<p>
+                        But once you have gone down and witnessed how a person endured, you grow fond. And what
+                        you have grown fond of, you cannot bring yourself to wring dry. That is where the whole
+                        thing aches. A black cat keeps the counter by day and walks the abyss at your side by
+                        night.
+                    </p>
+</div>
+</section>
+<!-- Divider -->
+<div class="max-w-[800px] mx-auto px-6 md:px-margin-page">
+<div class="hairline-separator"></div>
+</div>
+<!-- The Loop — core loop -->
+<section id="the-loop" class="py-24 md:py-section-gap px-6 md:px-margin-page max-w-[1200px] mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-secondary tracking-widest mb-4">ONE TURN</h2>
+<p class="kr font-label-caps text-label-caps text-on-surface-variant tracking-[0.3em]">코어 루프</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+<div class="border-l border-secondary/20 pl-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-secondary">01 — Cross <span class="kr text-on-surface-variant/70 text-base align-middle">건넘</span></h4>
+<p class="font-body-md text-body-md text-on-surface-variant">You knot a rope to the soul of the guest who came to you, and dive into the abyss. They wait, asleep, for you to return.</p>
+</div>
+<div class="border-l border-tertiary/20 pl-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-tertiary">02 — Witness <span class="kr text-on-surface-variant/70 text-base align-middle">목격</span></h4>
+<p class="font-body-md text-body-md text-on-surface-variant">The abyss is not a story but a ruin scattered in fragments — you have to read the guest's whole history as you descend. The deeper you come to know it, the finer the medicine you can make. Hurry, and you may not come back whole.</p>
+</div>
+<div class="border-l border-tertiary/20 pl-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-tertiary">03 — Harvest <span class="kr text-on-surface-variant/70 text-base align-middle">채집</span></h4>
+<p class="font-body-md text-body-md text-on-surface-variant">At the very bottom lies the one thing they most wanted to erase, hardened into a crystal. You dig it out — and in your hand it softens, for one short breath, before it sets again.</p>
+</div>
+<div class="border-l border-secondary/20 pl-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-secondary">04 — Brew <span class="kr text-on-surface-variant/70 text-base align-middle">조제</span></h4>
+<p class="font-body-md text-body-md text-on-surface-variant">In that breath you reshape it and give it back. Not erased — reformed. What you make of it is the whole game, and the next guest is already at the door.</p>
+</div>
+</div>
+</section>
+<!-- Divider -->
+<div class="max-w-[800px] mx-auto px-6 md:px-margin-page">
+<div class="hairline-separator"></div>
+</div>
+<!-- The Choice Section -->
+<section id="the-choice" class="py-24 md:py-section-gap px-6 md:px-margin-page max-w-[1200px] mx-auto">
+<div class="text-center mb-12 md:mb-16 max-w-2xl mx-auto">
+<h2 class="font-headline-md text-headline-md text-secondary tracking-widest mb-4">MEDICINE, OR POISON</h2>
+<p class="kr font-label-caps text-label-caps text-on-surface-variant tracking-[0.3em] mb-8">조제</p>
+<div class="space-y-5 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<p>
+                        The more medicine you brew, the slower the jar that holds your desire fills — and the
+                        one you were meant to save drifts further and further out of reach. The more poison you
+                        brew, the faster it fills, and the closer you come to becoming the very one you set out
+                        to avenge.
+                    </p>
+<p class="text-on-surface-variant/90">
+                        Save them and stay human — or become a master, and take the world into your own hands.
+                    </p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter md:gap-32 items-start">
+<!-- Medicine - Golden -->
+<div class="card-container group">
+<div class="relative border border-secondary/20 p-5 md:p-12 bg-black/60 backdrop-blur-md hover:border-secondary transition-colors duration-500">
+<img alt="The Medicine card: a lacquered vessel, ginseng root and reishi mushrooms inside a gold roundel, framed by pale pink mother-of-pearl peonies" class="w-full aspect-[2/3] object-cover border border-secondary/10" src="img/card-medicine.jpg">
+<div class="mt-8 text-center">
+<h3 class="font-headline-sm text-headline-sm text-secondary mb-1 tracking-widest">MEDICINE</h3>
+<p class="kr text-on-surface-variant/70 text-sm mb-3">약 · let them live</p>
+<div class="w-12 h-[1px] bg-secondary/30 mx-auto mb-4"></div>
+<p class="font-body-md text-body-md text-on-surface-variant px-4">
+                                Keep brewing medicine, and bonds form with the guests who keep coming back —
+                                the regulars of the apothecary. One at a time, quietly. Where will those bonds
+                                carry you?
+                            </p>
+</div>
+</div>
+</div>
+<!-- Poison - Blue -->
+<div class="card-container group">
+<div class="relative border border-tertiary/20 p-5 md:p-12 bg-black/60 backdrop-blur-md hover:border-tertiary transition-colors duration-500">
+<img alt="The Poison card: a dark vessel and a black flower inside a deep blue roundel, framed by silver-violet mother-of-pearl blossoms" class="w-full aspect-[2/3] object-cover border border-tertiary/10" src="img/card-poison.jpg">
+<div class="mt-8 text-center">
+<h3 class="font-headline-sm text-headline-sm text-tertiary mb-1 tracking-widest">POISON</h3>
+<p class="kr text-on-surface-variant/70 text-sm mb-3">독 · let them fall</p>
+<div class="w-12 h-[1px] bg-tertiary/30 mx-auto mb-4"></div>
+<p class="font-body-md text-body-md text-on-surface-variant px-4">
+                                Keep brewing poison, and the things that move through Neo Seoul's back-alleys
+                                begin to notice you — perhaps another witch, not so different from you. What will
+                                that make of you?
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Poetic Interlude -->
+<section class="py-section-gap flex flex-col items-center text-center">
+<div class="max-w-4xl mx-6 md:mx-8 space-y-8 bg-black/40 px-8 py-12 md:px-16 md:py-16 rounded-xl backdrop-blur-sm">
+<blockquote class="font-headline-md text-headline-md leading-relaxed italic text-on-background opacity-90">
+                    "I do not save them. I only look — at the knot hardened at the bottom
+                    of them, the one we all carry and never name. The trouble is, I look too long."
+                </blockquote>
+<cite class="block font-label-caps text-label-caps text-secondary tracking-[0.4em] uppercase">
+                    — The Witch —
+                </cite>
+</div>
+</section>
+<!-- Divider -->
+<div class="max-w-[800px] mx-auto px-6 md:px-margin-page">
+<div class="hairline-separator"></div>
+</div>
+<!-- The Roots -->
+<section id="the-roots" class="py-24 md:py-section-gap px-6 md:px-margin-page max-w-[1200px] mx-auto">
+<div class="text-center mb-6">
+<h2 class="font-headline-md text-headline-md text-secondary tracking-widest mb-4">THE ROOTS</h2>
+<p class="kr font-label-caps text-label-caps text-on-surface-variant tracking-[0.3em]">뿌리</p>
+</div>
+<p class="text-center max-w-2xl mx-auto mb-16 font-body-md text-body-md text-on-surface-variant/80 leading-relaxed">
+                    None of it was invented from nothing. The abyss, the crystal, the jar — each one began as
+                    something real, and was bent only far enough to turn strange.
+                </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 bg-black/60 backdrop-blur-sm p-8 md:p-12 rounded-xl">
+<div class="border-l border-secondary/20 pl-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-secondary">The Myth <span class="kr text-on-surface-variant/70 text-base">바리데기</span></h4>
+<p class="font-body-md text-body-md text-on-surface-variant">The Korean shaman-song of the princess cast out at birth, who alone walks down to the land of the dead to carry back the medicine that will save the parents who abandoned her. Every witch here is her descendant.</p>
+</div>
+<div class="border-l border-tertiary/20 pl-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-tertiary">The Craft <span class="kr text-on-surface-variant/70 text-base">칠정</span></h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Korean medicine held that a feeling held too long — anger, grief, fear — settles in the body and wears down the organ that carries it. Cure and poison came off the same shelf, parted only by the dose. The crystal you dig out, and the sediment in your jar, are that belief made solid.</p>
+</div>
+<div class="border-l border-secondary/20 pl-6 space-y-3">
+<h4 class="font-headline-sm text-headline-sm text-secondary">The Science <span class="kr text-on-surface-variant/70 text-base">기억</span></h4>
+<p class="font-body-md text-body-md text-on-surface-variant">A memory, once recalled, does not simply replay — for a short window it turns soft and rewritable before it sets again. Neuroscience calls this reconsolidation. The crystal is the same: the moment you dig it out and hold it, it softens just long enough to be reshaped.</p>
+</div>
+</div>
+<p class="mt-10 text-center font-label-caps text-label-caps text-on-surface-variant/50">A FIRST-AUTHORED GAME BY HYEYEON LEE · IN DEVELOPMENT</p>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-secondary/20 bg-black/80 backdrop-blur-md relative z-10">
+<div class="w-full px-6 md:px-margin-page py-20 md:py-section-gap max-w-[1200px] mx-auto">
+<div class="flex flex-col md:flex-row md:justify-between md:items-center gap-8">
+<div class="font-headline-md text-headline-sm md:text-headline-md text-secondary tracking-widest whitespace-nowrap">
+                    THE WITCH'S APOTHECARY
+                </div>
+<nav class="flex flex-wrap gap-x-10 gap-y-3">
+<a class="whitespace-nowrap text-on-surface-variant hover:text-secondary transition-colors font-label-caps text-label-caps underline-offset-4 hover:underline" href="#the-abyss">THE ABYSS</a>
+<a class="whitespace-nowrap text-on-surface-variant hover:text-secondary transition-colors font-label-caps text-label-caps underline-offset-4 hover:underline" href="#the-loop">THE LOOP</a>
+<a class="whitespace-nowrap text-on-surface-variant hover:text-secondary transition-colors font-label-caps text-label-caps underline-offset-4 hover:underline" href="#the-choice">THE CHOICE</a>
+<a class="whitespace-nowrap text-on-surface-variant hover:text-secondary transition-colors font-label-caps text-label-caps underline-offset-4 hover:underline" href="#the-roots">THE ROOTS</a>
+<a class="whitespace-nowrap text-on-surface-variant hover:text-secondary transition-colors font-label-caps text-label-caps underline-offset-4 hover:underline" href="#top">TOP</a>
+</nav>
+</div>
+<div class="mt-12 pt-8 border-t border-secondary/10 font-body-md text-body-md text-on-surface-variant opacity-60">
+                © 2026 The Witch's Apothecary · 마녀의 약방. A Korean shamanic noir, in development.
+            </div>
+</div>
+</footer>
+<script>
+/* ---------------------------------------------------------------
+   Falling shell shards.
+   One rule set, randomness only inside it:
+   - three depth layers; size, speed, opacity and sway all follow depth
+   - each shard is a cut lozenge, never a dot
+   - colour comes from a fixed five-tone shell palette
+   - brightness follows the spin angle, the way real nacre flares
+     when it turns to face the light
+--------------------------------------------------------------- */
+(function () {
+    var canvas = document.getElementById('najeon-fall');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var PALETTE = [
+        [234, 193, 102],   // gold leaf
+        [205, 193, 229],   // pale violet
+        [168, 214, 220],   // pale aqua
+        [244, 214, 224],   // shell pink
+        [255, 255, 255]    // white flare
+    ];
+
+    // depth layer: how many, how big, how fast (px/sec), base opacity, sway width
+    var LAYERS = [
+        { count: 150, size: [0.5, 1.1], speed: [5, 10],  alpha: 0.55, sway: 5,  spin: [2.2, 4.5] },
+        { count: 80,  size: [1.1, 2.2], speed: [10, 18], alpha: 0.75, sway: 9,  spin: [1.6, 3.4] },
+        { count: 26,  size: [2.2, 3.8], speed: [18, 30], alpha: 0.95, sway: 14, spin: [1.0, 2.4] }
+    ];
+
+    var shards = [];
+    var w = 0, h = 0, dpr = 1;
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    function makeShard(layer, seeded) {
+        var shortSide = rand(layer.size[0], layer.size[1]);
+        var rate = rand(layer.spin[0], layer.spin[1]);
+        return {
+            x: Math.random() * w,
+            y: seeded ? Math.random() * h : -20,
+            half: shortSide,
+            ratio: rand(1.3, 2.1),            // lozenges are always taller than wide
+            speed: rand(layer.speed[0], layer.speed[1]),
+            alpha: layer.alpha,
+            sway: layer.sway,
+            phase: Math.random() * Math.PI * 2,
+            swayRate: rand(0.25, 0.55),
+            spin: Math.random() * Math.PI,
+            spinRate: Math.random() < 0.5 ? -rate : rate,
+            colour: PALETTE[(Math.random() * PALETTE.length) | 0]
+        };
+    }
+
+    function build() {
+        shards = [];
+        var density = Math.min(1, w / 1280);   // fewer shards on narrow screens
+        LAYERS.forEach(function (layer) {
+            var n = Math.max(4, Math.round(layer.count * density));
+            for (var i = 0; i < n; i++) shards.push(makeShard(layer, true));
+        });
+    }
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // fall back to the viewport if the stylesheet has not landed yet
+        w = canvas.clientWidth || window.innerWidth;
+        h = canvas.clientHeight || window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        build();
+        if (reduceMotion) still();
+    }
+
+    function still() {
+        ctx.clearRect(0, 0, w, h);
+        shards.forEach(draw);
+    }
+
+    function draw(s) {
+        // nacre catches the light only as it turns face-on, then drops out again.
+        // the cubed falloff is what makes it read as glitter rather than snow.
+        var face = Math.abs(Math.cos(s.spin));
+        var a = s.alpha * (0.06 + 0.94 * face * face * face);
+        if (a < 0.02) return;
+
+        var c = s.colour;
+        var long = s.half * s.ratio;
+        var x = s.x + Math.sin(s.phase) * s.sway;
+
+        ctx.save();
+        ctx.translate(x, s.y);
+        ctx.rotate(s.spin * 0.6);
+        ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.moveTo(0, -long);
+        ctx.lineTo(s.half, 0);
+        ctx.lineTo(0, long);
+        ctx.lineTo(-s.half, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // the biggest flakes throw a little halo at the top of their flare
+        if (s.half > 2 && a > 0.55) {
+            ctx.beginPath();
+            ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a * 0.14).toFixed(3) + ')';
+            ctx.arc(x, s.y, s.half * 2.6, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    var last = 0;
+    function frame(now) {
+        var dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
+        last = now;
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < shards.length; i++) {
+            var s = shards[i];
+            s.y += s.speed * dt;
+            s.phase += s.swayRate * dt;
+            s.spin += s.spinRate * dt;
+            if (s.y - s.half * s.ratio > h) {
+                s.y = -s.half * s.ratio;
+                s.x = Math.random() * w;
+            }
+            draw(s);
+        }
+        requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    // the CDN stylesheet can land after this script runs; re-measure once it has
+    window.addEventListener('load', resize);
+
+    if (reduceMotion) {
+        still();   // hold a scatter rather than animating
+    } else {
+        // a backgrounded tab freezes the clock; drop the stale gap on return
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) last = 0;
+        });
+        requestAnimationFrame(frame);
+    }
+})();
+
+/* ---------------------------------------------------------------
+   Sound. Nothing is downloaded — the page builds the tone itself.
+
+   The witch's life, as a quiet snowy night. A warm low pad drifts
+   through an unresolved A-minor — the constant pull toward the one
+   she is trying to cross to. Now and then a single low felt-piano
+   note is set down and left to fade: a thing witnessed at the bottom
+   of someone's abyss. Sometimes two notes lean together in a minor
+   step — the ache of growing attached to what she came to take.
+   And rarely, far underneath, a dissonant shadow tone swells and
+   dies away: the master she may yet become, the residue settling in
+   the jar. Warmth and dread in the same still air. No high or bright
+   notes, nothing that leaps. Off until asked for.
+--------------------------------------------------------------- */
+(function () {
+    var btn = document.getElementById('sound-toggle');
+    if (!btn || !(window.AudioContext || window.webkitAudioContext)) {
+        if (btn) btn.style.display = 'none';
+        return;
+    }
+
+    var iconOn = document.getElementById('sound-icon-on');
+    var iconOff = document.getElementById('sound-icon-off');
+    var label = document.getElementById('sound-label');
+
+    var actx = null, master = null, delay = null, pianoBus = null;
+    var padTimer = null, pianoTimer = null, shadowTimer = null, playing = false;
+    var A = 220;                                     // A3
+
+    // the pull toward the lost one — an A-minor that keeps refusing to resolve
+    var PAD_CHORDS = [
+        [0, 3, 7],      // Am
+        [0, 3, 7],
+        [-2, 3, 7],     // over G below
+        [-5, 0, 3],     // over E below
+        [0, 3, 5]       // suspended, hollow
+    ];
+    var chordIndex = 0;
+
+    // a long warm pad tone — soft, slow to swell, slow to leave
+    function padTone(freq, level, rise, hold, fall, dest) {
+        var t = actx.currentTime;
+        var g = actx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(level, t + rise);
+        g.gain.setValueAtTime(level, t + rise + hold);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + rise + hold + fall);
+        g.connect(dest);
+        [1, 1.005].forEach(function (m, i) {
+            var o = actx.createOscillator();
+            o.type = i === 0 ? 'sine' : 'triangle';
+            o.frequency.value = freq * m;
+            o.connect(g);
+            o.start(t);
+            o.stop(t + rise + hold + fall + 0.1);
+        });
+    }
+
+    function padStep() {
+        var chord = PAD_CHORDS[chordIndex % PAD_CHORDS.length];
+        chordIndex++;
+        chord.forEach(function (n, i) {
+            var freq = (A / 2) * Math.pow(2, n / 12);
+            setTimeout(function () {
+                if (actx) padTone(freq, 0.06, 5, 5, 9, master);
+            }, i * 500);
+        });
+        padTimer = setTimeout(padStep, 11000 + Math.random() * 3000);
+    }
+
+    // a single felt piano note, low and warm, no bright partials
+    function key(freq, level) {
+        var t = actx.currentTime;
+        var lp = actx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = freq * 3;
+        lp.Q.value = 0.3;
+        lp.connect(pianoBus);
+        [
+            { ratio: 1,   gain: 1,    decay: 5 },
+            { ratio: 2.0, gain: 0.18, decay: 2.6 }
+        ].forEach(function (p) {
+            var o = actx.createOscillator();
+            o.type = 'sine';
+            o.frequency.value = freq * p.ratio;
+            var g = actx.createGain();
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(level * p.gain, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + p.decay);
+            o.connect(g); g.connect(lp);
+            o.start(t);
+            o.stop(t + p.decay + 0.1);
+        });
+    }
+
+    // hand-written phrases, all in A minor, all sinking rather than climbing.
+    // each note is [semitones-from-A3, beats]. nothing rises past the octave,
+    // so it stays low and mournful. the flat sixth (8) is the ache.
+    var BEAT = 640;                                  // ms per beat — slow
+    var PHRASES = [
+        [[7, 1], [5, 1], [3, 1], [2, 1.5], [0, 2.5]],            // a falling sigh: E D C B A
+        [[0, 1], [3, 1], [7, 1.5], [5, 1], [3, 1], [0, 2.5]],    // arch up to E, then sink home
+        [[7, 1], [8, 1.5], [7, 1], [3, 1.5], [0, 2.5]],          // the ache: E F E ... C A
+        [[3, 1], [2, 1], [0, 1], [-2, 1.5], [0, 2.5]],           // dip below the root and return
+        [[12, 1], [10, 1], [7, 1.5], [3, 1], [0, 2.5]],          // an octave sigh: A G E C A
+        [[7, 1.5], [8, 1], [5, 1], [3, 1], [2, 1], [0, 2.5]]     // E F D C B A — a slow collapse
+    ];
+    var lastPhrase = -1;
+
+    function playPhrase() {
+        var idx = (Math.random() * PHRASES.length) | 0;
+        if (idx === lastPhrase) idx = (idx + 1) % PHRASES.length;   // don't repeat
+        lastPhrase = idx;
+        var phrase = PHRASES[idx];
+
+        var t = 0;
+        phrase.forEach(function (n) {
+            var freq = A * Math.pow(2, n[0] / 12);
+            var delay = t;
+            setTimeout(function () {
+                if (actx) key(freq, 0.12 + Math.random() * 0.03);
+            }, delay);
+            t += n[1] * BEAT * (0.94 + Math.random() * 0.14);       // slight rubato
+        });
+
+        // rest, then the next phrase — the silence between is part of it
+        pianoTimer = setTimeout(playPhrase, t + 4200 + Math.random() * 4000);
+    }
+
+    // the shadow — the master she may become, the residue in the jar.
+    // a low tone a flat-second under the root, quiet, swelling and dying,
+    // grinding faintly against the drone. rare, never named.
+    function shadowStep() {
+        if (actx) {
+            var freq = (A / 4) * Math.pow(2, 1 / 12);    // b2 below root, deep down
+            padTone(freq, 0.03, 7, 4, 11, master);
+        }
+        shadowTimer = setTimeout(shadowStep, 26000 + Math.random() * 16000);
+    }
+
+    function start() {
+        actx = new (window.AudioContext || window.webkitAudioContext)();
+
+        master = actx.createGain();
+        master.gain.setValueAtTime(0.0001, actx.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.6, actx.currentTime + 4);
+        master.connect(actx.destination);
+
+        // long, soft, dark reverb — holds everything in one still haze
+        delay = actx.createDelay(2.0);
+        delay.delayTime.value = 0.55;
+        var feedback = actx.createGain();
+        feedback.gain.value = 0.45;
+        var damp = actx.createBiquadFilter();
+        damp.type = 'lowpass';
+        damp.frequency.value = 1300;
+        var wet = actx.createGain();
+        wet.gain.value = 0.4;
+        delay.connect(damp); damp.connect(feedback); feedback.connect(delay);
+        delay.connect(wet); wet.connect(master);
+
+        pianoBus = actx.createGain(); pianoBus.gain.value = 1;
+        pianoBus.connect(master); pianoBus.connect(delay);
+
+        // low drone: root and fifth, one detuned so the pair beats slowly
+        var filter = actx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 240;
+        var droneGain = actx.createGain();
+        droneGain.gain.value = 0.05;
+        filter.connect(droneGain); droneGain.connect(master);
+        [A / 4, A / 4 * 1.5, A / 4 * 1.005].forEach(function (f, i) {
+            var o = actx.createOscillator();
+            o.type = i === 1 ? 'triangle' : 'sine';
+            o.frequency.value = f;
+            o.connect(filter); o.start();
+        });
+        var lfo = actx.createOscillator();
+        var lfoGain = actx.createGain();
+        lfo.frequency.value = 0.03; lfoGain.gain.value = 0.02;
+        lfo.connect(lfoGain); lfoGain.connect(droneGain.gain); lfo.start();
+
+        chordIndex = 0;
+        padTimer = setTimeout(padStep, 500);
+        pianoTimer = setTimeout(playPhrase, 6000);      // let the bed settle first
+        shadowTimer = setTimeout(shadowStep, 20000);    // the dread comes later
+    }
+
+    function stop() {
+        [padTimer, pianoTimer, shadowTimer].forEach(function (id) { if (id) clearTimeout(id); });
+        padTimer = pianoTimer = shadowTimer = null;
+        if (actx) {
+            var a = actx;
+            master.gain.cancelScheduledValues(a.currentTime);
+            master.gain.setValueAtTime(master.gain.value, a.currentTime);
+            master.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 2.5);
+            setTimeout(function () { a.close(); }, 2700);
+            actx = null; master = null; delay = null; pianoBus = null;
+        }
+    }
+
+    btn.addEventListener('click', function () {
+        playing = !playing;
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        iconOn.classList.toggle('hidden', !playing);
+        iconOff.classList.toggle('hidden', playing);
+        label.textContent = playing ? 'SOUND ON' : 'SOUND OFF';
+        if (playing) start(); else stop();
+    });
+})();
+</script>
+</body></html>
