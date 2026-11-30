@@ -1,736 +1,892 @@
-<!DOCTYPE html><html class="dark" lang="en"><head>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>The Witch's Apothecary — A Korean Shamanic Noir</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%90%88%E2%80%8D%E2%AC%9B%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Walk into the abyss inside another person's heart. Brew a medicine to save them, or a poison to break them — and decide your own fate. A Korean shamanic noir.">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Hanken+Grotesk:wght@300;400;500;700&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "outline": "#929095",
-                        "on-background": "#e3e1ef",
-                        "surface-tint": "#c8c5cd",
-                        "secondary": "#eac166",
-                        "primary-fixed": "#e4e1e9",
-                        "on-tertiary": "#342c49",
-                        "surface-container-highest": "#34343f",
-                        "on-secondary-fixed": "#251a00",
-                        "on-error-container": "#ffdad6",
-                        "surface-container-high": "#292934",
-                        "surface-bright": "#383843",
-                        "surface": "#12121c",
-                        "on-tertiary-fixed-variant": "#4b4260",
-                        "on-primary-fixed": "#1b1b20",
-                        "on-primary": "#303036",
-                        "tertiary-fixed": "#eaddff",
-                        "on-secondary-fixed-variant": "#5b4300",
-                        "primary-fixed-dim": "#c8c5cd",
-                        "primary-container": "#0a0a0f",
-                        "on-error": "#690005",
-                        "background": "#12121c",
-                        "secondary-fixed": "#ffdf9c",
-                        "on-primary-container": "#7a797f",
-                        "primary": "#c8c5cd",
-                        "tertiary": "#cdc1e5",
-                        "surface-dim": "#12121c",
-                        "surface-container": "#1f1f29",
-                        "secondary-container": "#785a00",
-                        "on-tertiary-container": "#7f7496",
-                        "inverse-primary": "#5f5d64",
-                        "inverse-on-surface": "#302f3a",
-                        "tertiary-container": "#0e0621",
-                        "surface-variant": "#34343f",
-                        "error": "#ffb4ab",
-                        "on-surface": "#e3e1ef",
-                        "inverse-surface": "#e3e1ef",
-                        "error-container": "#93000a",
-                        "tertiary-fixed-dim": "#cdc1e5",
-                        "secondary-fixed-dim": "#eac166",
-                        "on-surface-variant": "#c8c5cb",
-                        "on-secondary-container": "#fdd376",
-                        "on-tertiary-fixed": "#1f1732",
-                        "surface-container-low": "#1b1b25",
-                        "on-secondary": "#3f2e00",
-                        "surface-container-lowest": "#0d0d17",
-                        "outline-variant": "#47464b",
-                        "on-primary-fixed-variant": "#47464c"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "section-gap": "8rem",
-                        "hairline": "1px",
-                        "element-gap": "1.5rem",
-                        "margin-page": "4rem",
-                        "gutter": "1.5rem"
-                    },
-                    "fontFamily": {
-                        "label-caps": ["Hanken Grotesk"],
-                        "headline-md": ["Libre Caslon Text"],
-                        "headline-sm": ["Libre Caslon Text"],
-                        "headline-lg": ["Libre Caslon Text"],
-                        "body-md": ["Hanken Grotesk"],
-                        "body-lg": ["Hanken Grotesk"]
-                    },
-                    "fontSize": {
-                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.2em", "fontWeight": "500" }],
-                        "headline-md": ["28px", { "lineHeight": "1.3", "letterSpacing": "0.1em", "fontWeight": "400" }],
-                        "headline-sm": ["20px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "400" }],
-                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "0.15em", "fontWeight": "400" }],
-                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "300" }],
-                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.02em", "fontWeight": "300" }]
-                    }
-                },
-            },
-        }
-    </script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마녀의 한약방 · The Witch's Apothecary</title>
+<meta name="description" content="죽은 자의 한을 캐어, 산 자의 욕망을 이루는 약을 지어 파는 마녀의 한약방. 근미래 서울을 배경으로 한 인터랙티브 내러티브 어드벤처.">
+<meta property="og:title" content="마녀의 한약방 · The Witch's Apothecary">
+<meta property="og:description" content="죽은 자의 한을 캐어, 산 자의 욕망을 이루는 약을 지어 파는 마녀의 한약방.">
+<meta property="og:image" content="img/title-keyart.jpg">
+<meta name="theme-color" content="#090d1e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            background-color: #000000;
-            color: #e3e1ef;
-            overflow-x: hidden;
-        }
-        .najeon-glow {
-            text-shadow: 0 0 10px rgba(205, 193, 229, 0.4), 0 0 20px rgba(234, 193, 102, 0.2);
-        }
-        .hairline-separator {
-            background: linear-gradient(90deg, transparent, #c8a24a 50%, transparent);
-            height: 1px;
-            width: 100%;
-        }
-        .kr {
-            font-family: 'Noto Serif KR', serif;
-            font-weight: 400;
-        }
-        .card-container {
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .card-container:hover {
-            transform: translateY(-10px);
-        }
-        /* Offset anchor targets so the fixed header never covers a section heading */
-        section[id] {
-            scroll-margin-top: 6rem;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .card-container, .animate-bounce { transition: none; animation: none; }
-        }
-    </style>
+/* 색은 게임 UI에서 가져왔다 — 영춘당: 남색 · 금 이중선 · 한지 / 심연(WITCH OS): 검정 칠 · 자개 */
+:root{
+  --navy:#090d1e; --navy-2:#0f1530; --ink:#192239;
+  --gold:#c9a45c; --gold-hi:#e0a94a; --gold-soft:rgba(201,164,92,.38);
+  --hanji:#efdfbd; --paper:#efe4cc;
+  --night:#05060a; --silver:#c7c3d0; --muted:#a9adc4;
+  --nacre:linear-gradient(120deg,#9cd9eb 0%,#d6c4ef 28%,#f3d6e0 48%,#e0a94a 66%,#9cd9eb 86%,#cdbff0 100%);
+  --serif:"Noto Serif KR",serif; --sans:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --en:"Cormorant Garamond",serif;
+  --gut:clamp(16px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:#e4e6f0;font:16px/1.75 var(--sans);overflow-x:hidden;word-break:keep-all}
+img{display:block;max-width:100%}
+a{color:inherit}
+.en{font-family:var(--en);font-style:italic;letter-spacing:.04em;color:var(--muted)}
+.cap{font:600 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+
+/* 나전 조각 */
+#najeon-fall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+
+/* 머리 */
+header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px var(--gut);background:linear-gradient(rgba(9,13,30,.92),rgba(9,13,30,.72));backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--gold-soft);transform:translateY(-100%);transition:transform .5s ease}
+header.on{transform:none}
+header .wordmark{display:block;line-height:0}header .wordmark img{height:30px;width:auto}
+header nav{display:flex;gap:22px;font-size:13px;letter-spacing:.08em}
+header nav a{text-decoration:none;color:var(--muted);transition:color .3s}
+header nav a:hover{color:var(--gold-hi)}
+@media (max-width:760px){
+  header{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 16px 8px}
+  header nav{display:flex;gap:16px;width:100%;overflow-x:auto;scrollbar-width:none;font-size:12.5px;padding-bottom:2px}
+  header nav::-webkit-scrollbar{display:none}
+  header nav a{flex:0 0 auto}
+  header .wordmark img{height:24px}
+  .hero .line br{display:none}
+  .pano-scroll::after{content:"← 옆으로 밀어 보기 →";position:sticky;left:0;display:block;padding:8px 0;text-align:center;font-size:12px;color:var(--muted);background:var(--night)}
+}
+
+
+
+/* 첫 화면 */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;overflow:hidden;padding:0 var(--gut) clamp(56px,10vh,110px)}
+.hero .bg{position:absolute;inset:0;background:url(img/title-keyart.jpg) 30% 50%/cover no-repeat;transform:scale(1.04);animation:breathe 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent 30%,rgba(9,13,30,.35) 55%,rgba(9,13,30,.7) 100%),
+  linear-gradient(180deg,rgba(9,13,30,.15) 0%,transparent 40%,rgba(9,13,30,.6) 82%,var(--navy) 100%)}
+@media (min-width:900px){.hero{align-items:flex-end;justify-content:center;padding-right:clamp(32px,7vw,120px);padding-bottom:0}
+  .hero>*:not(.bg):not(.scroll-cue):not(.rule){width:min(560px,42vw)}}
+@media (max-width:899px){.hero::after{background:linear-gradient(180deg,rgba(9,13,30,.1) 0%,transparent 30%,rgba(9,13,30,.75) 58%,var(--navy) 85%)}}
+@keyframes breathe{to{transform:scale(1.1) translateY(-1%)}}
+.hero>*:not(.bg){position:relative;z-index:2}
+.hero .title{width:min(440px,80vw);margin:0 auto;filter:drop-shadow(0 0 3px rgba(9,13,30,.9)) drop-shadow(0 2px 10px rgba(0,0,0,.85))}
+.hero .title-en{margin:18px 0 0;font:500 clamp(14px,2vw,19px)/1 var(--en);letter-spacing:.42em;color:var(--hanji);text-indent:.42em}
+.hero .rule{width:120px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero .line{max-width:640px;margin:0;font:400 clamp(16px,2.2vw,20px)/1.8 var(--serif);color:#f2ead8;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero .line-en{margin:10px 0 0;font-size:clamp(14px,1.7vw,16px)}
+.hero .meta{margin-top:26px;font-size:12px;letter-spacing:.24em;color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:13px 26px;text-decoration:none;font:600 14px/1 var(--sans);letter-spacing:.12em;
+  color:var(--navy);background:var(--gold-hi);border:1px solid var(--gold-hi);transition:background .3s,color .3s}
+.btn:hover{background:transparent;color:var(--gold-hi)}
+.btn.ghost{background:rgba(9,13,30,.55);color:var(--hanji);border-color:var(--gold-soft)}
+.btn.ghost:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+.scroll-cue{position:absolute!important;bottom:22px;left:50%;transform:translateX(-50%);width:22px;height:22px;color:var(--gold);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{50%{transform:translate(-50%,6px);opacity:.5}}
+
+/* 구획 */
+section{position:relative;padding:clamp(80px,12vw,150px) 0;scroll-margin-top:60px}
+.head{text-align:center;margin-bottom:clamp(40px,6vw,72px)}
+.head h2{margin:14px 0 8px;font:600 clamp(26px,4vw,40px)/1.3 var(--serif);color:var(--hanji)}
+.head .en{font-size:clamp(15px,1.8vw,18px)}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;max-width:560px;margin:0 auto;padding:0 var(--gut)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{transform:scaleX(-1)}
+.divider i{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+/* 금 이중선 틀 — 영춘당 UI */
+.frame{position:relative;border:1px solid rgba(201,164,92,.32)}
+.frame::before{content:"";position:absolute;inset:-6px;pointer-events:none;z-index:2;background:
+    linear-gradient(var(--gold),var(--gold)) left top/20px 1px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) left top/1px 20px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right top/20px 1px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right top/1px 20px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) left bottom/20px 1px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) left bottom/1px 20px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right bottom/20px 1px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right bottom/1px 20px no-repeat}
+/* 자개 틀 — 심연 UI */
+.nacre{position:relative;padding:1px;background:var(--nacre);background-size:220% 220%;animation:shimmer 9s linear infinite}
+.nacre>*{display:block;background:var(--night)}
+@keyframes shimmer{to{background-position:220% 0}}
+
+/* 이야기 */
+#story{background:linear-gradient(var(--navy),var(--navy-2) 60%,var(--navy))}
+.story{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.story .pic img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.story .text p{margin:0 0 1.2em;font:400 clamp(16px,1.6vw,17.5px)/1.95 var(--serif);color:#dcdde8}
+.story .text p.q{margin-top:1.8em;padding-left:18px;border-left:1px solid var(--gold);color:var(--hanji)}
+@media (max-width:820px){.story{grid-template-columns:1fr}.story .pic{max-width:460px;margin:0 auto;width:100%}}
+
+/* 병풍 */
+.screen{padding:clamp(56px,8vw,90px) 0;background:var(--night)}
+.screen .rail{display:grid;grid-template-columns:repeat(6,1fr);gap:0;max-width:1320px;margin:0 auto;padding:0 var(--gut)}
+.screen figure{margin:0;position:relative;overflow:hidden;border-right:1px solid rgba(201,164,92,.25)}
+.screen figure:last-child{border-right:0}
+.screen img{width:100%;aspect-ratio:1/2;object-fit:cover;transition:transform 1.2s ease,filter 1.2s ease;filter:saturate(.9) brightness(.92)}
+.screen figure:hover img{transform:scale(1.04);filter:none}
+.screen .rail-wrap{position:relative}
+.screen .note{text-align:center;margin-top:22px;font-size:13px;color:var(--muted);letter-spacing:.08em}
+@media (max-width:820px){
+  .screen .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;padding:0;scroll-padding-inline:var(--gut)}
+  .screen .rail::-webkit-scrollbar{display:none}
+  .screen figure{flex:0 0 58vw;scroll-snap-align:start}
+  .screen figure:first-child{margin-left:var(--gut)}
+  .screen figure:last-child{margin-right:var(--gut)}
+}
+
+/* 낮과 밤 */
+.daynight{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px)}
+.side .shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.side h3{margin:28px 0 4px;font:600 clamp(22px,2.6vw,28px)/1.3 var(--serif)}
+.side .en{font-size:15px}
+.side p{margin:14px 0 0;color:#cfd2e0}
+.day h3{color:var(--gold-hi)}
+.night h3{background:var(--nacre);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s linear infinite}
+.daynight .tag{display:inline-block;margin-top:18px;padding:5px 12px;font-size:12px;letter-spacing:.14em}
+.day .tag{background:var(--hanji);color:var(--ink)}
+.night .tag{border:1px solid rgba(199,195,208,.45);color:var(--silver)}
+@media (max-width:820px){.daynight{grid-template-columns:1fr;gap:64px}}
+
+/* 플레이 */
+#play{background:linear-gradient(var(--navy),var(--night))}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,30px);counter-reset:s}
+.step img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.step .no{display:block;margin:22px 0 6px;font:500 14px/1 var(--en);font-style:italic;color:var(--gold);letter-spacing:.1em}
+.step h3{margin:0;font:600 21px/1.35 var(--serif);color:var(--hanji)}
+.step h3 small{margin-left:8px;font:500 italic 15px var(--en);color:var(--muted);letter-spacing:.04em}
+.step p{margin:10px 0 0;font-size:15px;color:#c7cad9}
+@media (max-width:1000px){.steps{grid-template-columns:1fr 1fr;row-gap:48px}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.cairn{max-width:720px;margin:clamp(56px,8vw,90px) auto 0;text-align:center;font:400 clamp(17px,2vw,20px)/1.9 var(--serif);color:var(--hanji)}
+.cairn .en{display:block;margin-top:8px;font-size:15px}
+
+/* 인물 */
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,26px)}
+.who{position:relative;overflow:hidden;background:var(--ink)}
+.who img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 1s ease}
+.who:hover img{transform:scale(1.05)}
+.who .card{position:absolute;left:0;right:0;bottom:0;padding:56px 18px 18px;background:linear-gradient(transparent,rgba(5,6,10,.92) 45%)}
+.who h3{margin:0;font:600 22px/1.3 var(--serif);color:var(--hanji)}
+.who .role{display:block;margin-top:2px;font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.who p{margin:10px 0 0;font-size:14px;line-height:1.7;color:#d3d5e2}
+@media (max-width:1000px){.cast{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.cast{grid-template-columns:1fr}.who img{aspect-ratio:4/5}}
+
+/* 데모 챕터 */
+.chapters-head{text-align:center;margin:clamp(64px,9vw,100px) 0 28px}
+.chapters-head h3{margin:12px 0 0;font:600 clamp(22px,2.6vw,28px)/1.3 var(--serif);color:var(--hanji)}
+.chapters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,18px)}
+.chapters li{position:relative}
+.chapters img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--gold-soft)}
+.chapters .n{display:block;margin-top:10px;font:500 italic 13px/1 var(--en);color:var(--gold)}
+.chapters b{display:block;margin-top:4px;font:600 15px/1.4 var(--serif);color:var(--hanji)}
+.chapters small{display:block;margin-top:2px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+@media (max-width:1000px){.chapters{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.chapters{grid-template-columns:1fr 1fr}}
+.credit p.gap{margin-bottom:22px}
+.credit{text-align:center}
+.credit .logos{display:flex;align-items:center;justify-content:center;gap:36px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(201,164,92,.25)}
+.credit .logos img{height:34px;width:auto;opacity:.9}
+.info dd .sub{display:block;font-size:13px;color:var(--muted)}
+
+/* 영상 */
+#film{padding-top:clamp(48px,7vw,90px)}
+.films{display:grid;grid-template-columns:1fr;gap:clamp(48px,6vw,72px);max-width:1080px;margin:0 auto}
+.film{margin:0}
+.film .player{cursor:default}.film .player::before{display:none}
+.film figcaption{margin-top:16px;text-align:center}
+.film figcaption b{display:block;font:500 italic 22px/1.3 var(--en);color:var(--hanji);letter-spacing:.04em}
+.film figcaption span{font-size:12.5px;letter-spacing:.14em;color:var(--gold)}
+@media (max-width:760px){.films{grid-template-columns:1fr}}
+.video{max-width:1000px;margin:0 auto}
+.player{position:relative;aspect-ratio:16/9;background:#000 url(img/play-day.jpg) center/cover;cursor:pointer}
+.player::before{content:"";position:absolute;inset:0;background:rgba(5,6,10,.45);transition:background .4s}
+.player:hover::before{background:rgba(5,6,10,.25)}
+.player .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:1px solid var(--gold-hi);
+  background:rgba(9,13,30,.6);display:grid;place-items:center;color:var(--gold-hi);transition:transform .4s}
+.player:hover .play{transform:scale(1.08)}
+.player .soon{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;letter-spacing:.16em;color:var(--hanji)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* 전시·크레딧 */
+#info{background:var(--night)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.info dl{margin:0;display:grid;grid-template-columns:88px 1fr;row-gap:16px;column-gap:18px}
+.info dt{font-size:13px;letter-spacing:.14em;color:var(--gold)}
+.info dd{margin:0;color:#dcdde8}
+.info .todo{color:#e6a59a}
+.credit{padding:28px clamp(20px,3vw,36px)}
+.credit p{margin:0 0 12px;font-size:14px;line-height:1.8;color:#c7cad9}
+.credit b{color:var(--hanji);font-weight:600;margin-right:8px}
+@media (max-width:820px){.info{grid-template-columns:1fr}}
+
+footer{padding:56px var(--gut) 90px;text-align:center;background:var(--night);border-top:1px solid rgba(201,164,92,.18)}
+footer img{width:min(300px,70vw);margin:0 auto 14px;opacity:.85}
+footer small{display:block;color:#7e8297;font-size:12px;letter-spacing:.08em}
+
+
+/* 사계절 */
+#seasons{background:linear-gradient(var(--navy-2),var(--navy))}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px)}
+.season{position:relative;padding:30px 24px 28px;min-height:300px;overflow:hidden;border:1px solid rgba(201,164,92,.28);background:rgba(9,13,30,.6)}
+.season::before{content:"";position:absolute;inset:0;opacity:.5;background:var(--tint)}
+.season>*{position:relative}
+.season .han{position:absolute;right:14px;top:6px;font:700 92px/1 var(--serif);color:rgba(255,255,255,.06)}
+.season .when{font-size:12px;letter-spacing:.24em;color:var(--gold)}
+.season h3{margin:10px 0 2px;font:600 26px/1.3 var(--serif);color:var(--hanji)}
+.season .genre{font:500 italic 15px var(--en);color:var(--muted)}
+.season p{margin:16px 0 0;font-size:15px;color:#d3d5e2}
+.s-summer{--tint:radial-gradient(120% 80% at 0% 0%,rgba(224,169,74,.28),transparent 60%)}
+.s-autumn{--tint:radial-gradient(120% 80% at 0% 0%,rgba(209,110,60,.28),transparent 60%)}
+.s-winter{--tint:radial-gradient(120% 80% at 0% 0%,rgba(156,217,235,.22),transparent 60%)}
+.s-spring{--tint:radial-gradient(120% 80% at 0% 0%,rgba(243,214,224,.24),transparent 60%)}
+@media (max-width:1000px){.seasons{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.seasons{grid-template-columns:1fr}.season{min-height:0}}
+.inner{position:relative;margin-top:clamp(56px,8vw,96px);padding:clamp(40px,6vw,72px) clamp(22px,5vw,64px);text-align:center;overflow:hidden}
+
+.inner>*{position:relative}
+.inner p{margin:0 auto;max-width:720px;font:400 clamp(17px,2.1vw,21px)/1.95 var(--serif);color:var(--hanji)}
+.inner .q{margin-top:28px;font:600 clamp(20px,2.8vw,28px)/1.6 var(--serif);color:var(--gold-hi)}
+.inner .en{display:block;margin-top:10px;font-size:15px}
+
+/* 인물 가치관 */
+.cast{grid-template-columns:repeat(3,1fr)}
+.who .val{display:block;margin-top:12px;padding-top:10px;border-top:1px solid rgba(201,164,92,.3);font:500 14px/1.6 var(--serif);color:var(--gold-hi)}
+.who.blank{display:flex;flex-direction:column;justify-content:flex-end;min-height:100%;aspect-ratio:3/4;
+  background:radial-gradient(80% 60% at 50% 35%,rgba(156,217,235,.12),transparent 70%),var(--night)}
+.who.blank .mark{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;
+  border:1px solid rgba(199,195,208,.35);display:grid;place-items:center;color:var(--silver);font:500 italic 15px var(--en);letter-spacing:.1em;text-align:center}
+.who.blank .card{position:relative;background:none;padding-top:0}
+@media (max-width:1000px){.cast{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.cast{grid-template-columns:1fr}.who.blank{aspect-ratio:auto;min-height:420px}}
+
+/* 데모 표시 */
+.demo{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 14px;border:1px solid var(--gold-soft);font-size:12px;letter-spacing:.14em;color:var(--hanji)}
+.demo i{width:7px;height:7px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 8px var(--gold-hi)}
+.later{max-width:720px;margin:28px auto 0;text-align:center;font-size:14px;color:var(--muted)}
+
+/* 기원 — 병풍 한 장 */
+.pano{max-width:1480px;margin:0 auto clamp(56px,8vw,96px);padding:0 var(--gut)}
+.pano-scroll{overflow-x:auto;scrollbar-width:none;border:1px solid rgba(201,164,92,.25);background:var(--night)}
+.pano-scroll::-webkit-scrollbar{display:none}
+.pano-scroll img{width:100%;min-width:900px;height:auto}
+.pano-caps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr)}
+.pano-caps li{padding:16px 10px 0;text-align:center;font:600 14px/1.4 var(--serif);color:var(--hanji)}
+.pano-caps span{display:block;font:400 12px/1 var(--serif);color:var(--gold);margin-bottom:6px}
+.pano-caps q{display:block;margin-top:8px;font:400 12.5px/1.7 var(--serif);color:var(--muted)}
+.pano .note{text-align:center;margin:26px 0 0;font-size:13px;color:var(--muted);letter-spacing:.08em}
+@media (max-width:820px){.pano-caps{grid-template-columns:1fr 1fr;row-gap:12px}}
+
+/* 기원 */
+#origin{background:linear-gradient(var(--navy),var(--navy-2))}
+.origin{display:grid;grid-template-columns:1fr;max-width:760px;margin:0 auto;gap:clamp(32px,5vw,72px);align-items:start}
+.teller{position:sticky;top:90px;text-align:center}
+.teller img{width:100%;aspect-ratio:3/4;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 70% 62% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 62% at 50% 45%,#000 55%,transparent 100%)}
+.teller .who-tells{display:block;margin-top:-6px;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+.origin .text p{margin:0 0 1.25em;font:400 clamp(16px,1.6vw,17.5px)/1.95 var(--serif);color:#dcdde8}
+.era{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(48px,6vw,72px) 0 0;padding:0;position:relative}
+.era::before{content:"";position:absolute;left:8%;right:8%;top:6px;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 15%,var(--gold) 85%,transparent)}
+.era li{position:relative;padding-top:26px;text-align:center;font-size:14px;color:var(--muted)}
+.era li::before{content:"";position:absolute;top:1px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--navy-2);border:1px solid var(--gold)}
+.era b{display:block;margin-bottom:4px;font:600 17px/1.4 var(--serif);color:var(--hanji)}
+@media (max-width:820px){.origin{grid-template-columns:1fr}.teller{position:static;max-width:240px;margin:0 auto}.era{grid-template-columns:1fr;row-gap:22px}.era::before{display:none}}
+.screen figcaption{padding:14px 12px 4px;font:600 14px/1.4 var(--serif);color:var(--hanji);text-align:center}
+.screen figcaption span{display:block;font:400 12px/1 var(--serif);color:var(--gold);margin-bottom:6px}
+.screen figcaption q{display:block;margin-top:8px;font:400 12.5px/1.7 var(--serif);color:var(--muted)}
+
+/* 심연 */
+#abyss{background:linear-gradient(var(--navy-2),var(--night) 30%,var(--night) 80%,var(--navy-2))}
+.abyss-key img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.abyss-lede{max-width:780px;margin:clamp(36px,5vw,56px) auto 0;text-align:center}
+.abyss-lede p{margin:0;font:400 clamp(16px,1.8vw,19px)/1.95 var(--serif);color:#e2e3ee}
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(40px,5vw,60px)}
+.law{padding:24px 22px;border:1px solid rgba(199,195,208,.22);background:rgba(15,21,48,.35)}
+.law .k{display:inline-block;font:600 18px/1.3 var(--serif);background:var(--nacre);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.law p{margin:12px 0 0;font-size:14.5px;line-height:1.8;color:#c9ccdb}
+@media (max-width:1100px){.rules{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.rules{grid-template-columns:1fr}}
+
+.stage{margin-top:clamp(90px,12vw,150px);scroll-margin-top:70px}
+.stage-head{position:relative;text-align:center;margin-bottom:clamp(40px,6vw,64px)}
+.stage-head .han{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font:700 clamp(120px,16vw,200px)/1 var(--serif);color:rgba(224,169,74,.07);pointer-events:none}
+.stage-head h3{position:relative;margin:14px 0 6px;font:600 clamp(26px,3.6vw,36px)/1.3 var(--serif);color:var(--gold-hi)}
+.stage-head .en{position:relative;font-size:16px}
+.stage-row{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,4.5vw,64px);align-items:center;margin-bottom:clamp(56px,8vw,96px)}
+.stage-row.rev .shot{order:2}
+.stage-row .shot{margin:0}
+.stage-row .shot img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.stage-row figcaption{padding:10px 14px;font-size:13px;color:var(--muted);background:var(--night)}
+.stage .text p{margin:0 0 1.15em;font:400 clamp(15.5px,1.5vw,17px)/1.95 var(--serif);color:#d8dae6}
+.stage .text p.three{margin-top:1.6em;padding-left:18px;border-left:1px solid var(--gold);font:600 clamp(18px,2vw,21px)/1.85 var(--serif);color:var(--hanji)}
+@media (max-width:860px){.stage-row{grid-template-columns:1fr}.stage-row.rev .shot{order:0}}
+
+.strata-wrap{max-width:760px;margin:0 auto clamp(64px,9vw,104px)}
+.strata{position:relative;display:flex;flex-direction:column;border:1px solid var(--gold-soft);overflow:hidden}
+.layer{position:relative;padding:15px 20px;font:500 14px/1.4 var(--serif);color:var(--hanji);letter-spacing:.04em}
+.layer span{position:relative;z-index:2}
+.l6{background:linear-gradient(90deg,#2b2f55,#3b3566);color:#f6e7c4}
+.l5{background:linear-gradient(90deg,#123047,#173a52)}
+.l4{background:linear-gradient(90deg,#1d2140,#262a4c)}
+.l3{background:linear-gradient(90deg,#2a2220,#33291f)}
+.l2{background:linear-gradient(90deg,#22201b,#2a251d)}
+.l1{background:linear-gradient(90deg,#1a1814,#201c17)}
+.layer em{display:block;margin-bottom:3px;font:500 italic 12px/1 var(--en);font-style:normal;letter-spacing:.12em;color:var(--gold)}
+.layer:nth-child(odd) span{float:left}.layer:nth-child(even) span{float:right;text-align:right}
+.layer::after{content:"";display:block;clear:both}
+.strata .hole{position:absolute;left:50%;top:0;bottom:0;width:64px;margin-left:-32px;z-index:1;
+  background:radial-gradient(ellipse 50% 6% at 50% 100%,rgba(156,217,235,.45),transparent),linear-gradient(180deg,rgba(5,6,10,.35),#05060a 45%);
+  clip-path:polygon(18% 0,82% 0,64% 100%,36% 100%)}
+.strata-note{margin:16px 0 0;text-align:center;font-size:14px;line-height:1.8;color:var(--muted)}
+@media (max-width:560px){.layer:nth-child(n) span{float:none;display:block;padding-right:48px}.strata .hole{left:auto;right:8px;margin:0;width:44px}}
+
+.stage-foot{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,4.5vw,64px);align-items:center}
+.stage-foot figure{margin:0}
+.stage-foot img{width:100%;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 50%,transparent 100%)}
+.stage-foot p{margin:0;font:400 clamp(16px,1.7vw,18px)/1.95 var(--serif);color:var(--hanji)}
+@media (max-width:860px){.stage-foot{grid-template-columns:1fr}}
+
+/* 기획의도 */
+.epigraph{margin:0 auto clamp(32px,4vw,48px);padding-bottom:clamp(28px,4vw,40px);max-width:620px;border-bottom:1px solid rgba(201,164,92,.3)}
+.epigraph p{margin:0;font:400 clamp(15px,1.6vw,17px)/1.95 var(--serif);color:var(--muted)}
+.epigraph cite{display:block;margin-top:14px;font-style:normal;font-size:13px;letter-spacing:.08em;color:var(--gold)}
+#intent{background:var(--navy)}
+.intent{max-width:820px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(24px,6vw,80px);text-align:center}
+.intent p{margin:0 0 1.2em;font:400 clamp(16px,1.9vw,19px)/2 var(--serif);color:#e2e3ee}
+.intent .q{margin:1.6em 0 0;font:600 clamp(20px,2.6vw,26px)/1.7 var(--serif);color:var(--gold-hi)}
+
+/* 인물 — 일곱 장 */
+/* 한 줄에 한 사람 — 그림과 글을 나란히, 줄마다 좌우를 바꾼다 */
+.cast{grid-template-columns:1fr!important;gap:clamp(28px,4vw,48px)!important;max-width:1080px;margin:0 auto}
+.cast .who{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;background:none;overflow:visible}
+.cast .who img{aspect-ratio:16/10;height:auto;border:1px solid rgba(201,164,92,.28)}
+.cast .who:hover img{transform:none}
+.cast .who .card{position:static;background:none;padding:0 0 0 clamp(24px,4vw,52px)}
+.cast .who:nth-child(even){grid-template-columns:1fr 1.35fr}
+.cast .who:nth-child(even) img{order:2}
+.cast .who:nth-child(even) .card{padding:0 clamp(24px,4vw,52px) 0 0;text-align:right}
+.cast .who h3{font-size:clamp(24px,2.6vw,30px)}
+.cast .who .role{margin-top:6px;font-size:13px}
+.cast .who p{margin-top:16px;font-size:15.5px;line-height:1.85}
+.cast .who p+p{margin-top:12px}
+.cast .who .val{display:inline-block;margin-top:18px;padding-top:12px}
+@media (max-width:760px){
+  .cast .who,.cast .who:nth-child(even){grid-template-columns:1fr}
+  .cast .who:nth-child(even) img{order:0}
+  .cast .who .card,.cast .who:nth-child(even) .card{padding:18px 4px 0;text-align:left}
+}
+/* 동광정밀 — 설정화를 한지 위에 */
+.who.paper{background:var(--hanji)}
+.who.paper img{mix-blend-mode:multiply}
+
+/* 나타나기 */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .bg,.nacre,.night h3,.scroll-cue{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
 </head>
-<body class="font-body-md text-body-md selection:bg-secondary/30 relative">
-<!-- Najeon Background Pattern -->
-<div class="fixed inset-0 -z-10 h-full w-full bg-center bg-no-repeat" style="background-image: url('img/bg-najeon.jpg'); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed; background-color: #000000;">
-<!-- Dark overlay to ensure content legibility while keeping the glow -->
-<div class="absolute inset-0 bg-black/70"></div>
-</div>
-<!-- Falling shell shards -->
-<canvas id="najeon-fall" class="fixed inset-0 w-full h-full pointer-events-none z-40" aria-hidden="true"></canvas>
-<!-- Sound toggle -->
-<button id="sound-toggle" type="button" aria-pressed="false" class="fixed bottom-6 right-6 z-[70] flex items-center gap-2 px-4 py-2 border border-secondary/40 bg-black/70 backdrop-blur-sm text-secondary font-label-caps text-label-caps hover:border-secondary transition-colors">
-<svg id="sound-icon-off" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M17 9l4 6M21 9l-4 6"></path>
-</svg>
-<svg id="sound-icon-on" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M17 8.5a5 5 0 010 7M20 6a9 9 0 010 12"></path>
-</svg>
-<span id="sound-label">SOUND OFF</span>
-</button>
-<!-- TopNavBar -->
-<header class="fixed top-0 z-[60] w-full border-b border-secondary/30 bg-black/80 backdrop-blur-sm">
-<nav class="flex justify-between items-center w-full px-6 md:px-margin-page py-6 max-w-[1200px] mx-auto">
-<a href="#top" class="font-headline-md text-headline-sm lg:text-headline-md tracking-widest text-secondary whitespace-nowrap">
-                THE WITCH'S APOTHECARY
-            </a>
-<div class="hidden md:flex items-center gap-x-6 lg:gap-x-10">
-<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#the-abyss">THE ABYSS</a>
-<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#the-loop">THE LOOP</a>
-<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#the-choice">THE CHOICE</a>
-<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#the-roots">THE ROOTS</a>
-</div>
-</nav>
+<body>
+<canvas id="najeon-fall" aria-hidden="true"></canvas>
+
+
+<header id="top-bar">
+  <a href="#top" class="wordmark" aria-label="맨 위로"><img src="img/logo-line.png" alt="마녀의 한약방"></a>
+  <nav>
+    <a href="#film">영상</a><a href="#story">이야기</a><a href="#origin">기원</a><a href="#abyss">심연</a><a href="#cheonggye">청계</a><a href="#intent">기획의도</a><a href="#cast">인물</a><a href="#play">플레이</a><a href="#info">전시</a>
+  </nav>
 </header>
-<main class="relative z-10" id="top">
-<!-- Hero Section -->
-<section class="min-h-screen flex flex-col items-center justify-center pt-32 pb-section-gap relative">
-<div class="w-full max-w-[1320px] px-6 md:px-margin-page relative">
-<!-- Centerpiece Illustration -->
-<div class="flex justify-center -mx-6 md:-mx-margin-page mb-8 relative z-10 [mask-image:radial-gradient(ellipse_62%_66%_at_50%_46%,black_30%,rgba(0,0,0,0.55)_58%,transparent_82%)] [-webkit-mask-image:radial-gradient(ellipse_62%_66%_at_50%_46%,black_30%,rgba(0,0,0,0.55)_58%,transparent_82%)] drop-shadow-[0_0_60px_rgba(205,193,225,0.25)]">
-<img alt="A witch in black robes kneels among crystal shards, one hand cupping a fragment of light, the other reaching toward a great shadow cat" class="w-full h-auto max-h-[84vh] object-contain mix-blend-screen [filter:saturate(1.45)_contrast(1.15)_brightness(1.18)]" src="img/hero.jpg">
-</div>
-<div class="text-center space-y-6">
-<h1 class="font-headline-lg text-headline-lg najeon-glow tracking-[0.2em] text-on-background">
-                        THE WITCH'S APOTHECARY
-</h1>
-<p class="kr text-secondary opacity-90 text-headline-sm tracking-[0.35em]">마녀의 약방</p>
-<div class="w-32 h-[1px] bg-secondary/50 mx-auto"></div>
-<p class="max-w-2xl mx-auto font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-                        Walk into the abyss inside another person's heart. Dig out the one thing they buried
-                        deepest — and brew it into a medicine, or a poison. Save them, or break them.
-                        Either way, the choice decides your own fate too.
-                    </p>
-<div class="space-y-1.5">
-<p class="font-label-caps text-label-caps text-secondary/90">A KOREAN SHAMANIC NOIR</p>
-<p class="font-label-caps text-label-caps text-on-surface-variant/60">A VISUAL NOVEL · CHOICES SHAPE FATE</p>
-</div>
-</div>
-</div>
-<!-- Animated Down Arrow -->
-<a href="#the-abyss" aria-label="Scroll to the story" class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer">
-<svg class="w-8 h-8 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M6 5l6 6 6-6"></path><path d="M6 13l6 6 6-6"></path>
-</svg>
-</a>
-</section>
-<!-- Divider -->
-<div class="max-w-[800px] mx-auto px-6 md:px-margin-page">
-<div class="hairline-separator"></div>
-</div>
-<!-- The Abyss — world & witch -->
-<section id="the-abyss" class="py-24 md:py-section-gap px-6 md:px-margin-page max-w-[900px] mx-auto">
-<div class="text-center mb-16">
-<h2 class="font-headline-md text-headline-md text-secondary tracking-widest mb-4">ONE WHO WALKS THE ABYSS</h2>
-<p class="kr font-label-caps text-label-caps text-on-surface-variant tracking-[0.3em]">심연을 걷는 자</p>
-</div>
-<div class="space-y-8 font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-<p>
-                        You are a witch who keeps an apothecary down a back-alley of Neo Seoul. They come to you
-                        when the hospitals and the shamans have given up — something strange has started happening
-                        to them, and no one can say why. You can. It means their abyss has begun to overflow:
-                        the buried underworld every person carries and never dares to walk.
-                        Grief and shame, laid out as ruins.
-                    </p>
-<p>
-                        Taking guests is the price you pay. Each one is a stone set across dark water, and you are
-                        crossing to someone waiting on the far side — someone you lost, whom you will not name.
-                        You do not save your guests. You cross them.
-                    </p>
-<p>
-                        But once you have gone down and witnessed how a person endured, you grow fond. And what
-                        you have grown fond of, you cannot bring yourself to wring dry. That is where the whole
-                        thing aches. A black cat keeps the counter by day and walks the abyss at your side by
-                        night.
-                    </p>
-</div>
-</section>
-<!-- Divider -->
-<div class="max-w-[800px] mx-auto px-6 md:px-margin-page">
-<div class="hairline-separator"></div>
-</div>
-<!-- The Loop — core loop -->
-<section id="the-loop" class="py-24 md:py-section-gap px-6 md:px-margin-page max-w-[1200px] mx-auto">
-<div class="text-center mb-16">
-<h2 class="font-headline-md text-headline-md text-secondary tracking-widest mb-4">ONE TURN</h2>
-<p class="kr font-label-caps text-label-caps text-on-surface-variant tracking-[0.3em]">코어 루프</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-<div class="border-l border-secondary/20 pl-6 space-y-3">
-<h4 class="font-headline-sm text-headline-sm text-secondary">01 — Cross <span class="kr text-on-surface-variant/70 text-base align-middle">건넘</span></h4>
-<p class="font-body-md text-body-md text-on-surface-variant">You knot a rope to the soul of the guest who came to you, and dive into the abyss. They wait, asleep, for you to return.</p>
-</div>
-<div class="border-l border-tertiary/20 pl-6 space-y-3">
-<h4 class="font-headline-sm text-headline-sm text-tertiary">02 — Witness <span class="kr text-on-surface-variant/70 text-base align-middle">목격</span></h4>
-<p class="font-body-md text-body-md text-on-surface-variant">The abyss is not a story but a ruin scattered in fragments — you have to read the guest's whole history as you descend. The deeper you come to know it, the finer the medicine you can make. Hurry, and you may not come back whole.</p>
-</div>
-<div class="border-l border-tertiary/20 pl-6 space-y-3">
-<h4 class="font-headline-sm text-headline-sm text-tertiary">03 — Harvest <span class="kr text-on-surface-variant/70 text-base align-middle">채집</span></h4>
-<p class="font-body-md text-body-md text-on-surface-variant">At the very bottom lies the one thing they most wanted to erase, hardened into a crystal. You dig it out — and in your hand it softens, for one short breath, before it sets again.</p>
-</div>
-<div class="border-l border-secondary/20 pl-6 space-y-3">
-<h4 class="font-headline-sm text-headline-sm text-secondary">04 — Brew <span class="kr text-on-surface-variant/70 text-base align-middle">조제</span></h4>
-<p class="font-body-md text-body-md text-on-surface-variant">In that breath you reshape it and give it back. Not erased — reformed. What you make of it is the whole game, and the next guest is already at the door.</p>
-</div>
-</div>
-</section>
-<!-- Divider -->
-<div class="max-w-[800px] mx-auto px-6 md:px-margin-page">
-<div class="hairline-separator"></div>
-</div>
-<!-- The Choice Section -->
-<section id="the-choice" class="py-24 md:py-section-gap px-6 md:px-margin-page max-w-[1200px] mx-auto">
-<div class="text-center mb-12 md:mb-16 max-w-2xl mx-auto">
-<h2 class="font-headline-md text-headline-md text-secondary tracking-widest mb-4">MEDICINE, OR POISON</h2>
-<p class="kr font-label-caps text-label-caps text-on-surface-variant tracking-[0.3em] mb-8">조제</p>
-<div class="space-y-5 font-body-md text-body-md text-on-surface-variant leading-relaxed">
-<p>
-                        The more medicine you brew, the slower the jar that holds your desire fills — and the
-                        one you were meant to save drifts further and further out of reach. The more poison you
-                        brew, the faster it fills, and the closer you come to becoming the very one you set out
-                        to avenge.
-                    </p>
-<p class="text-on-surface-variant/90">
-                        Save them and stay human — or become a master, and take the world into your own hands.
-                    </p>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter md:gap-32 items-start">
-<!-- Medicine - Golden -->
-<div class="card-container group">
-<div class="relative border border-secondary/20 p-5 md:p-12 bg-black/60 backdrop-blur-md hover:border-secondary transition-colors duration-500">
-<img alt="The Medicine card: a lacquered vessel, ginseng root and reishi mushrooms inside a gold roundel, framed by pale pink mother-of-pearl peonies" class="w-full aspect-[2/3] object-cover border border-secondary/10" src="img/card-medicine.jpg">
-<div class="mt-8 text-center">
-<h3 class="font-headline-sm text-headline-sm text-secondary mb-1 tracking-widest">MEDICINE</h3>
-<p class="kr text-on-surface-variant/70 text-sm mb-3">약 · let them live</p>
-<div class="w-12 h-[1px] bg-secondary/30 mx-auto mb-4"></div>
-<p class="font-body-md text-body-md text-on-surface-variant px-4">
-                                Keep brewing medicine, and bonds form with the guests who keep coming back —
-                                the regulars of the apothecary. One at a time, quietly. Where will those bonds
-                                carry you?
-                            </p>
-</div>
-</div>
-</div>
-<!-- Poison - Blue -->
-<div class="card-container group">
-<div class="relative border border-tertiary/20 p-5 md:p-12 bg-black/60 backdrop-blur-md hover:border-tertiary transition-colors duration-500">
-<img alt="The Poison card: a dark vessel and a black flower inside a deep blue roundel, framed by silver-violet mother-of-pearl blossoms" class="w-full aspect-[2/3] object-cover border border-tertiary/10" src="img/card-poison.jpg">
-<div class="mt-8 text-center">
-<h3 class="font-headline-sm text-headline-sm text-tertiary mb-1 tracking-widest">POISON</h3>
-<p class="kr text-on-surface-variant/70 text-sm mb-3">독 · let them fall</p>
-<div class="w-12 h-[1px] bg-tertiary/30 mx-auto mb-4"></div>
-<p class="font-body-md text-body-md text-on-surface-variant px-4">
-                                Keep brewing poison, and the things that move through Neo Seoul's back-alleys
-                                begin to notice you — perhaps another witch, not so different from you. What will
-                                that make of you?
-                            </p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Poetic Interlude -->
-<section class="py-section-gap flex flex-col items-center text-center">
-<div class="max-w-4xl mx-6 md:mx-8 space-y-8 bg-black/40 px-8 py-12 md:px-16 md:py-16 rounded-xl backdrop-blur-sm">
-<blockquote class="font-headline-md text-headline-md leading-relaxed italic text-on-background opacity-90">
-                    "I do not save them. I only look — at the knot hardened at the bottom
-                    of them, the one we all carry and never name. The trouble is, I look too long."
-                </blockquote>
-<cite class="block font-label-caps text-label-caps text-secondary tracking-[0.4em] uppercase">
-                    — The Witch —
-                </cite>
-</div>
-</section>
-<!-- Divider -->
-<div class="max-w-[800px] mx-auto px-6 md:px-margin-page">
-<div class="hairline-separator"></div>
-</div>
-<!-- The Roots -->
-<section id="the-roots" class="py-24 md:py-section-gap px-6 md:px-margin-page max-w-[1200px] mx-auto">
-<div class="text-center mb-6">
-<h2 class="font-headline-md text-headline-md text-secondary tracking-widest mb-4">THE ROOTS</h2>
-<p class="kr font-label-caps text-label-caps text-on-surface-variant tracking-[0.3em]">뿌리</p>
-</div>
-<p class="text-center max-w-2xl mx-auto mb-16 font-body-md text-body-md text-on-surface-variant/80 leading-relaxed">
-                    None of it was invented from nothing. The abyss, the crystal, the jar — each one began as
-                    something real, and was bent only far enough to turn strange.
-                </p>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-12 bg-black/60 backdrop-blur-sm p-8 md:p-12 rounded-xl">
-<div class="border-l border-secondary/20 pl-6 space-y-3">
-<h4 class="font-headline-sm text-headline-sm text-secondary">The Myth <span class="kr text-on-surface-variant/70 text-base">바리데기</span></h4>
-<p class="font-body-md text-body-md text-on-surface-variant">The Korean shaman-song of the princess cast out at birth, who alone walks down to the land of the dead to carry back the medicine that will save the parents who abandoned her. Every witch here is her descendant.</p>
-</div>
-<div class="border-l border-tertiary/20 pl-6 space-y-3">
-<h4 class="font-headline-sm text-headline-sm text-tertiary">The Craft <span class="kr text-on-surface-variant/70 text-base">칠정</span></h4>
-<p class="font-body-md text-body-md text-on-surface-variant">Korean medicine held that a feeling held too long — anger, grief, fear — settles in the body and wears down the organ that carries it. Cure and poison came off the same shelf, parted only by the dose. The crystal you dig out, and the sediment in your jar, are that belief made solid.</p>
-</div>
-<div class="border-l border-secondary/20 pl-6 space-y-3">
-<h4 class="font-headline-sm text-headline-sm text-secondary">The Science <span class="kr text-on-surface-variant/70 text-base">기억</span></h4>
-<p class="font-body-md text-body-md text-on-surface-variant">A memory, once recalled, does not simply replay — for a short window it turns soft and rewritable before it sets again. Neuroscience calls this reconsolidation. The crystal is the same: the moment you dig it out and hold it, it softens just long enough to be reshaped.</p>
-</div>
-</div>
-<p class="mt-10 text-center font-label-caps text-label-caps text-on-surface-variant/50">A FIRST-AUTHORED GAME BY HYEYEON LEE · IN DEVELOPMENT</p>
-</section>
+
+<main id="top">
+  <!-- 첫 화면 -->
+  <section class="hero" style="padding-top:0">
+    <div class="bg" role="img" aria-label="비 내린 을지로 골목, 迎春堂 현판 아래 문 앞에 등롱을 든 마녀 한아와 흰 여우가 서 있다."></div>
+    <h1 style="margin:0"><img class="title" src="img/logo.png" alt="마녀의 한약방 · The Witch's Apothecary"></h1>
+    <div class="rule"></div>
+    <p class="line">죽은 자의 한을 캐어, 산 자의 욕망을 이루는 약을 지어 파는 <br>마녀의 한약방</p>
+    <p class="line-en en">An apothecary where a witch digs up the grief of the dead<br>to brew what the living desire.</p>
+    <p class="meta">인터랙티브 내러티브 어드벤처 · PC</p>
+    <div class="btns">
+      <a class="btn" href="#film">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>프로모션 영상</a>
+      <a class="btn ghost" href="#story">이야기 보기</a>
+    </div>
+    <svg class="scroll-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 5l6 6 6-6M6 13l6 6 6-6"/></svg>
+  </section>
+
+  <!-- 영상 -->
+  <section id="film">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="cap">Film</span>
+        <h2>프로모션 영상</h2>
+        <span class="en">Promotion films</span>
+      </div>
+      <div class="films">
+        <figure class="film rv">
+          <div class="player frame"><iframe src="https://www.youtube-nocookie.com/embed/OawRGUcETPo?rel=0" title="마녀의 한약방 「Blue Hour」" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <figcaption><b>Blue Hour</b><span>프로모션 필름 1 · 1:58</span></figcaption>
+        </figure>
+        <figure class="film rv">
+          <div class="player frame"><iframe src="https://www.youtube-nocookie.com/embed/ARWMQ7XW7QE?rel=0" title="마녀의 한약방 「I Can See You」" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+          <figcaption><b>I Can See You</b><span>프로모션 필름 2 · 1:02</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 이야기 -->
+  <section id="story">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="cap">The Story</span>
+        <h2>도시가 잊어버린 기억 속으로</h2>
+        <span class="en">Into the memories the city forgot</span>
+      </div>
+      <div class="story">
+        <div class="pic rv"><div class="frame"><img src="img/keyvisual.jpg" alt="비 내린 골목, 등롱을 든 한아가 몸을 숙여 바닥에 고인 물을 비춘다. 곁에 흰 여우, 물속에 푸른 버드나무가 비친다." loading="lazy" style="object-position:34% 50%;aspect-ratio:4/5"></div></div>
+        <div class="text rv">
+          <p>크고 작은 참사를 겪을 때마다 과거를 잊고, 때로는 기록과 지도에서 지워가며 거대 도시로 자라난 근미래의 네오서울. 잊힌 기억이 한자리에 쌓여 현실과의 경계가 무너지면 '심연'이 열리고, 그 안에는 사람들의 정념을 먹고 자란 혼초가 피어난다. 이 혼초를 캐어 약을 짓는 마녀의 한약방은 대를 이어 도시의 뒷골목에서 암약해 왔다.</p>
+          <p>스승이 갑자기 사라진 뒤 가게를 물려받은 신참 마녀 백한아는 가게를 지키기 위해 처음으로 심연에 뛰어든다. 그리고 그곳에서 죽은 이들의 목소리를 듣는다. 그녀는 신기를 타고났지만 신내림을 거부하고 무당이 되지 않은 사람이었던 것.</p>
+          <p>마녀의 길을 부추기는 뒷골목 정보상, 마녀는 사람의 업을 이용할 뿐이니 목소리를 들으라는 박수무당, 자신이 묻어둔 과거를 아는 경찰 사이에서, 백한아는 도시가 묻어온 기억과 함께 자신이 외면해 온 것과도 마주하게 된다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- 기원 — 병풍 이야기 -->
+  <section id="origin">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="cap">Origin</span>
+        <h2>바다를 건너온 마녀</h2>
+        <span class="en">The witch who crossed the sea</span>
+      </div>
+    </div>
+    <div class="pano rv">
+      <div class="pano-scroll"><img src="img/byeongpung.jpg" alt="오프닝 여섯 폭 병풍 전체 — 바다를 건너는 마녀, 남겨진 거리와 번지는 먹빛, 채집과 약방, 무녀와의 밥상, 도시로 바뀌는 세월, 잠든 한아"></div>
+      <ol class="pano-caps">
+        <li><span>一</span>바다를 건너<q>그중 한 마녀가 머나먼 바다를 건너, 이 땅에 도착했어.</q></li>
+        <li><span>二</span>남겨진 것들<q>그리움과 미련, 기쁨과 슬픔이 켜켜이 쌓여…… 또 하나의 세계를 이루고 있었지.</q></li>
+        <li><span>三</span>마녀의 탐구<q>마녀는 그것들을 모으고, 연구하고, 때로는 신비로운 약을 만들기도 했지.</q></li>
+        <li><span>四</span>정착<q>음식이 제법 입에 맞았고, 좋은 친구들도 생겼거든.</q></li>
+        <li><span>五</span>세월<q>도시는 몇 번이고 모습을 바꾸었고, 그 이야기는 이 작은 약방에까지 이어졌단다.</q></li>
+        <li><span>六</span>작은 소동<q>아무래도 이 작은 약방에 오늘 소동이 하나 생길 모양이구나.</q></li>
+      </ol>
+      <p class="note">오프닝 · 흰 여우가 들려주는 여섯 폭 병풍 <span class="en">— The opening, told by the white fox on a six-panel screen</span></p>
+    </div>
+    <div class="wrap">
+      <div class="origin">
+        <div class="text rv">
+          <p>고려 무렵, 개경 가까이 예성강 어귀의 벽란도. 송과 서역의 상선이 드나들던 그 나루에 먼 서방에서 온 마녀 하나가 내렸다. 무엇을 찾아왔는지는 아무도 모른다.</p>
+          <p>마녀는 이 땅에서 이상한 것을 보았다. 사람이 떠난 자리에도 그리움과 미련이 남아 켜켜이 쌓이고, 그것이 눈에 보이지 않는 또 하나의 세계를 이루고 있었다. 마녀는 그 깊은 곳에 들어가 거기서 자라는 것들을 캐어 약을 지었다.</p>
+          <p>그리고 무당 친구를 얻었다. 무당은 혼의 소리를 듣고 달래 보냈고, 마녀는 그 곁에서 보고 기록했다. 둘을 이어 준 것은 밥상이었다. 친구가 먼저 세상을 떠난 뒤에도 마녀는 서방으로 돌아가지 않았다. 산과 물이 좋고, 음식이 입에 맞고, 무엇보다 친구가 살던 땅이었으니까.</p>
+          <p>그 약방은 제자에게서 제자로 이어지며 시절마다 자리를 옮겼다. 문 위의 이름은 그때마다 달랐지만 약방은 언제나 한 곳뿐이었고, 부엌에서는 늘 두 사람 몫의 밥이 지어졌다. 지금 그 집은 을지로 뒷골목의 영춘당이다.</p>
+        </div>
+      </div>
+      <ol class="era rv" aria-label="약방이 지나온 시간">
+        <li><b>고려 무렵</b>벽란도 나루</li>
+        <li><b>시절마다</b>자리를 옮기며 제자에게로</li>
+        <li><b>근미래 네오서울</b>을지로 뒷골목, 영춘당</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 심연 -->
+  <section id="abyss">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="cap">The Abyss</span>
+        <h2>잊힌 기억이 쌓여 열리는 곳</h2>
+        <span class="en">Where forgotten memories pile up and break open</span>
+      </div>
+      <div class="abyss-key nacre rv"><img src="img/abyss-willow.jpg" alt="심연 속 광장. 푸른 빛이 깔린 땅, 거대한 버드나무 아래 등롱을 든 한아, 그 너머 불 켜진 회전목마" loading="lazy"></div>
+      <div class="abyss-lede rv">
+        <p>심연은 인지와 기억, 감정이 뒤섞인 공간이다. 도시의 특정 장소의 기억과 감정이 되풀이되어 쌓였을 때 현실과의 경계가 무너지며 열린다. 사고가 났다고 모든 자리가 심연이 되지는 않는다. 여러 시대가 층층이 퇴적된 자리여야 한다.</p>
+      </div>
+      <div class="rules">
+        <article class="law rv"><span class="k">WITCH OS</span><p>선대 마녀 여소설이 동광정밀의 마도 기술자와 함께 만든 휴대폰. 한아는 이것과 등롱을 들고 심연에 들어가 기억을 비추고 혼초를 캔다.</p></article>
+        <article class="law rv"><span class="k">버드나무</span><p>어떤 심연이든 한가운데에는 큰 버드나무가 자란다. 모든 기억과 감정을 잇는 나무이고, 심연 속 생태계를 관장한다.</p></article>
+        <article class="law rv"><span class="k">혼초</span><p>심연에서 자라는 풀들을 통틀어 부르는 이름. 원혼들의 원한과 감정을 먹고 자라 자개처럼 영롱하게 빛난다. 마녀가 짓는 마법의 약은 모두 혼초를 바탕으로 한다.</p></article>
+        <article class="law rv"><span class="k">원혼</span><p>검은 먹물로 된 얼굴 없는 유령. 등롱에 불을 켜면 다가온다. 해치러 오는 게 아니라, 자기 이야기를 들어 달라고 오는 것이다.</p></article>
+        <article class="law rv"><span class="k">돌탑</span><p>나가는 길은 돌탑이다. 돌탑은 기릴 때 세우는 것이므로, 기려야 나갈 수 있다. 취하러 들어간 사람이 기리고 나오는 것이 심연의 규칙이다.</p></article>
+      </div>
+
+      <!-- 첫 스테이지 -->
+      <div id="cheonggye" class="stage">
+        <div class="stage-head rv">
+          <span class="han" aria-hidden="true">夏</span>
+          <span class="cap">First Abyss · Summer</span>
+          <h3>여름, 청계지하센터</h3>
+          <span class="en">Cheonggye Underground Center</span>
+        </div>
+
+        <div class="stage-row">
+          <figure class="shot frame rv"><img src="img/mall-hall.jpg" alt="밝고 화려한 지금의 청계지하센터. 유리 천장 아래 에스컬레이터와 화단" loading="lazy"><figcaption>지금의 청계지하센터. 옛 모습을 지우고 다시 지어져, 오늘도 문을 연다.</figcaption></figure>
+          <div class="text rv">
+            <p>영춘당 바로 옆 동네, 청계천 아래의 지하센터. 요즘 밤마다 그 근처에서 사람들이 쓰러진다. 술도 마시지 않았는데 정신을 놓고, 깨어나면 아무것도 기억하지 못한다. 실종 신고도 늘었다.</p>
+            <p>10년 전 여름, 기록적인 폭우가 설계 기준을 넘었고 물이 지하센터로 쏟아져 들어왔다. 센터의 방재는 AI가 설계한 시스템이 맡고 있었다. 물을 막으려면 문을 닫고, 사람을 내보내려면 문을 연다. AI가 세운 이 두 규칙이 모두 정해진 대로 작동했고, 그 사이에서 사람들이 갇혔다. 공식 결론은 ‘시스템 오류’였지만 실제로 고장 난 것은 하나도 없었다.</p>
+            <p>참사가 있던 지하센터는 다른 모습으로 새롭게 지어졌고, 사람들의 기억 속에서 잊혀져갔다. 기록도 깔끔하게 단 한 줄로 정리되어 갔다. 바로 옆 동네에 살던 한아도 그날을 잊은 사람 가운데 하나다. 그해 한아는 막 여소설에게 거두어져 영춘당에 온 참이었다.</p>
+          </div>
+        </div>
+
+        <div class="strata-wrap rv">
+          <div class="strata" role="img" aria-label="청계의 퇴적층. 아래부터 1950년대 판자촌, 1958~1977년 복개, 1960~70년대 미싱 공장과 상가와 고가도로, 근미래 지하센터, 10년 전 침수, 지금의 상가. 한가운데를 구멍이 꿰뚫고 있다.">
+            <div class="layer l6"><span><em>지금</em>그 위에 다시 선 휘황찬란한 상가</span></div>
+            <div class="layer l5"><span><em>10년 전</em>폭우와 침수, 닫힌 방재문</span></div>
+            <div class="layer l4"><span><em>근미래</em>AI가 관리하는 청계지하센터</span></div>
+            <div class="layer l3"><span><em>1960–70년대</em>평화시장 미싱 공장 · 세운상가 · 청계고가도로</span></div>
+            <div class="layer l2"><span><em>1958–1977</em>청계천 복개, 물길을 덮은 길</span></div>
+            <div class="layer l1"><span><em>1950년대</em>전쟁 뒤 천변에 들어선 판자촌</span></div>
+            <i class="hole" aria-hidden="true"></i>
+          </div>
+          <p class="strata-note">여러 사람이 살고, 쫓겨나고, 떠나고, 다시 들어와 살고, 부수고 지은 자리. 참사는 그 층 가운데 하나가 아니라 층을 꿰뚫고 내려앉은 사건이라, 심연의 한가운데가 꺼져 있다.</p>
+        </div>
+
+        <div class="stage-row rev">
+          <figure class="shot nacre rv"><img src="img/abyss-hole.jpg" alt="심연 속 옛 지하센터 광장. 갈라진 바닥 한가운데 꺼진 구멍, 버드나무 뿌리와 회전목마" loading="lazy"><figcaption>심연 속 광장. 그날의 지하센터가 그대로 남아 있다.</figcaption></figure>
+          <div class="text rv">
+            <p>심연 속에는 지금은 사라진 옛 지하센터가 고스란히 남아 있다. 유리 천장 아래 광장을 가게들이 빙 둘러싼, 고풍스러운 유럽 컨셉의 상가였다. 한가운데에는 회전목마가 돌고, 그 곁에는 파리 골목 같은 노상 카페가 있어서 아이를 목마에 태워 두고 어른들이 잠깐 숨을 돌렸다. 선물 포장 가게와 베이커리, 레스토랑이 늘어서 있었다.</p>
+            <p>바쁘게 일하는 사람들이 밀린 살림을 한꺼번에 사고, 아이와 함께 놀 수도 있는 곳. 아이에게도 엄마에게도 즐길 거리가 있는 곳이었다.</p>
+            <p>그날 그곳에 엄마와 아이가 있었다. 상가에서 일하던 엄마는 오랜만에 아이와 센터에 왔고, 아빠는 뒤늦게 합류하기로 했다. 그리고 두 사람 사이에서 방재문이 닫혔다.</p>
+            <p class="three">아이는 엄마를 기다리고,<br>엄마는 아이를 놓치고,<br>아빠는 오지 않았다.</p>
+          </div>
+        </div>
+
+        <div class="stage-foot rv">
+          <figure><img src="img/wonhon.jpg" alt="먹물 웅덩이에서 솟아오르는 원혼들. 얼굴을 덮은 젖은 먹물 머리 틈으로 크림색 눈이 빛난다" loading="lazy"></figure>
+          <p>한아의 탐험은 심연 속 청계지하센터의 광장에서 시작된다. 광장 아래로 이어진 통로를 지날 때마다 판자촌과 복개천, 박음질 소리가 멎지 않는 미싱 공장까지 여러 시대가 겹쳐진 청계가 하나씩 열린다. 그 안에서 한아는 엄마를 찾아 헤매는 아이와 술래잡기를 하게 된다. 그리고 처음부터 단 한 번도 열리지 않던 문. 그 문이 열리는 순간, 무슨 일이 벌어질까.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 사계절 -->
+  <section id="seasons">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="cap">Four Seasons</span>
+        <h2>여름에 시작해, 봄에 끝나는 이야기</h2>
+        <span class="en">From summer to spring</span>
+      </div>
+      <div class="seasons">
+        <article class="season s-summer rv"><span class="han" aria-hidden="true">夏</span>
+          <span class="when">여름 · 가장 긴 계절</span><h3>탐험</h3><span class="genre">Exploration</span>
+          <p>스승이 사라진 하짓날, 한아는 얼떨결에 신참 마녀가 된다. 아무것도 모른 채 도시가 잊은 자리의 심연으로 내려가고, 차유겸·오 단·한태산과 처음 얽힌다. 아직 갈림길은 없다. 가장 긴 이 계절 동안 나중에 돌아올 실마리들이 조용히 뿌려진다.</p></article>
+        <article class="season s-autumn rv"><span class="han" aria-hidden="true">秋</span>
+          <span class="when">가을</span><h3>거래</h3><span class="genre">Bargain</span>
+          <p>갈 곳은 여럿인데 다 갈 수는 없다. 그래서 모든 것에 값이 붙는다. 여기서부터 선택이 갈리고, 한아는 장소가 아니라 한 사람의 마음속 심연으로 들어갈 수 있게 된다. 남의 심연을 들여다볼수록 자신이 묻어 둔 것도 떠오른다.</p></article>
+        <article class="season s-winter rv"><span class="han" aria-hidden="true">冬</span>
+          <span class="when">겨울</span><h3>재난</h3><span class="genre">Catastrophe</span>
+          <p>여름부터 조용히 자라 온 것이 마침내 도시를 덮친다. 스승이 곁에 있었더라도 막지 못했을 크기다. 스승의 빈자리는 더 이상 한아의 탓이 아니고, 이제 한아가 혼자 서야 한다. 시간이 없다.</p></article>
+        <article class="season s-spring rv"><span class="han" aria-hidden="true">春</span>
+          <span class="when">봄</span><h3>구원</h3><span class="genre">Salvation</span>
+          <p>마지막에 한아는 도시가 아니라 한 사람 앞에 선다. 신내림을 거부하던 그날 이후 줄곧 외면해 온 사람. 마녀로 살 것인가, 무당인 자신을 받아들일 것인가. 봄을 맞이하는 집, 영춘당의 이름처럼 한아의 봄이 정해진다.</p></article>
+      </div>
+      <div class="inner frame rv">
+        <p>여름이 모두가 함께 지나는 길이라면, 가을부터는 한아의 선택이 이야기를 가른다. 누구의 목소리를 끝까지 듣고, 누구에게 어떤 약을 지어 주고, 무엇을 두고 올지. 그 선택들이 겨울을 지나며 쌓여, 봄에 한아가 어떤 마녀로 살아갈지와 이야기가 닿을 결말을 정한다. 잘못 고른 길도 실패가 아니라 또 하나의 다른 이야기가 된다.</p>
+        <p class="q">원혼의 한을 풀어 보낼 것인가,<br>한을 도구로 쓰는 마녀가 될 것인가.</p>
+        <span class="en">Every choice decides what kind of witch she becomes.</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 기획의도 -->
+  <section id="intent">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="cap">Director's Note</span>
+        <h2>기획의도</h2>
+        <span class="en">Why this story</span>
+      </div>
+      <div class="intent frame rv">
+        <blockquote class="epigraph">
+          <p>“타인의 고통에 고통을 느끼지 못하는 사회는 위험으로부터 안전할 수 없다. 타인에 고통에, 비극에 관심을 가지고 연대의식을 가져야 한다. 그것이 우리가 생존하는 일이다.”</p>
+          <cite>『백지 앞에서』, 최은영</cite>
+        </blockquote>
+        <p>도시는 수많은 사람들의 기억과 감정을 품고 자란다. 오래된 풍경이 사라지고 새로운 거리가 들어서도, 그곳에는 누군가의 삶과 잊힌 이야기들이 남아 있다.</p>
+        <p>《마녀의 한약방》은 장소와 사람에 깃든 기억과 감정을 마주하는 이야기다. 누군가의 이야기를 듣고 기억하는 것만으로도 우리는 그 삶의 증인이 될 수 있다.</p>
+        <p class="q">그렇게 우리는 과거와 현재,<br>서로의 삶으로 이어져 있다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 인물 -->
+  <section id="cast">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="cap">Characters</span>
+        <h2>모두 다른 것을 믿는 사람들</h2>
+        <span class="en">Everyone believes in something different</span>
+      </div>
+      <div class="cast">
+        <article class="who rv">
+          <img src="img/cg-hana.jpg?v=1130b" alt="영춘당 부엌에서 국을 맛보는 한아, 카운터 너머로 흰 여우가 고개를 내민다" loading="lazy">
+          <div class="card"><h3>백한아</h3><span class="role">신참 마녀 · 영춘당의 새 주인</span>
+            <p>집안의 오랜 신기는 부모를 건너뛰고 한아에게 왔다. 부모는 딸이 그 길을 받지 않기를 바랐고, 한아도 신내림을 거부했다. 그러다 신과 닿은 어느 날, 동생이 다쳤다. 동생은 지금도 깨어나지 못한 채 잠들어 있다.</p><p>신어머니에게 보내졌다가 도망쳐 거리를 떠돌던 열두어 살의 한아를 여소설이 데려왔고, 그 뒤로 영춘당이 한아의 전부가 되었다. 요리를 잘하고, 특기는 디저트 만들기. 따뜻하고 다정다감하다.</p><p>귀신의 소리를 들을 줄 아는 자신이 심연에 들어가면 분명 문제가 생기리라는 걸 알기에, 늘 그곳을 두려워했다. 상처가 많지만, 그만큼 강인한 마음을 가졌다.</p></div>
+        </article>
+        <article class="who rv">
+          <img src="img/cg-yugyeom.jpg?v=1130" alt="어두운 방에서 환약을 집어 든 차유겸" loading="lazy" style="object-position:48% 50%">
+          <div class="card"><h3>차유겸</h3><span class="role">을지서림 주인 · 정보상</span>
+            <p>영춘당과 같은 거리의 헌책방, 을지서림의 주인. 영춘당처럼 밤이 되면 진짜 장사를 시작한다.</p><p>이 도시의 역사와 정보라면 모르는 것이 없고, 한아에게 마녀의 길을 부추긴다.</p><p>그런데 그는 너무 많이 안다. 때로는 일이 벌어지기도 전에. 깨끗하고 안전하고 위대한 도시, 네오서울. 그 꼭대기에 앉은 누군가와 그는 어디까지 가까운 걸까.</p></div>
+        </article>
+        <article class="who rv">
+          <img src="img/cg-odan.jpg?v=1130" alt="신당에서 쌀점을 치는 오 단" loading="lazy" style="object-position:42% 40%">
+          <div class="card"><h3>오 단</h3><span class="role">박수무당</span>
+            <p>또래들처럼 놀 건 다 놀지만, 자기 일 앞에서는 목숨도 아끼지 않는 순수한 박수무당.</p><p>어린 시절 한 사고에서 혼자 살아남은 그날 밤, 처음으로 죽은 이들의 목소리를 들었다. 그에게 무업은 「왜 나만 살았나」에 대한 대답을 찾는 일이다. 원혼의 한을 풀어 보내는 것은 그날 구하지 못한 사람들을 뒤늦게 건지는 일이라, 목숨을 거는 데 망설임이 없다. 즐길 것을 다 즐기는 것도 남은 삶을 헛되이 쓰지 않으려는, 살아남은 사람의 습관이다.</p><p>마녀는 사람의 업을 이용할 뿐이니, 목소리를 들으라고 말한다.</p></div>
+        </article>
+        <article class="who rv">
+          <img src="img/cg-taesan.jpg?v=1130" alt="순찰차 앞에 팔짱 끼고 서서 빌딩숲을 올려다보는 한태산" loading="lazy" style="object-position:30% 20%">
+          <div class="card"><h3>한태산</h3><span class="role">경찰</span>
+            <p>한아가 묻어 둔 과거를 아는 고향 친구이자 경찰. 마녀의 세계는 모르지만, 심연 때문에 생긴 기묘한 일들을 누구보다 먼저 알아채고 한아에게 약이 필요한 의뢰인을 데려온다.</p><p>그는 오래전 고향에서 일어난 의문의 살인 사건을 쫓고 있다. 그리고 묘하게도, 그 사건의 실마리는 하나같이 한아를 향해 모여 있다.</p></div>
+        </article>
+
+        <article class="who rv">
+          <img src="img/cg-soseol.jpg?v=1130" alt="바람에 커튼이 날리는 조제실 창가에 서서 밤 도시를 보는 여소설의 뒷모습" loading="lazy" style="object-position:47% 50%">
+          <div class="card"><h3>여소설</h3><span class="role">전 영춘당 사장 · 한아의 스승</span>
+            <p>이 땅에 처음 온 마녀의 뜻을 잇는 영춘당의 사장. 거리를 떠돌던 열두어 살의 한아를 데려와 딸처럼 아끼며 키웠다. 처음 가르친 것은 약이 아니라 밥이었다. 약보다 먼저, 제 손으로 밥을 지어 먹고 살 줄 알아야 한다고.</p><p>신기를 타고난 아이에게 마녀의 일을 가르쳤고, 신비한 약과 마법에만 기대던 선대들과 달리 을지로의 기술자와 손잡고 마법에 현대 기술을 접붙였다. WITCH OS가 그 결과다.</p><p>그리고 하짓날, 편지 한 장을 남기고 사라졌다. 자신이 너무 한아에게 약해 오히려 한아가 홀로 서지 못한다는 걸 알았기에, 사랑하는 아이를 벼랑 끝에서 떠미는 쪽을 택한 것이다.</p></div>
+        </article>
+        <article class="who rv">
+          <img src="img/cg-donggwang.jpg?v=1130" alt="공방에서 보호안경을 쓰고 깨진 등롱을 고치는 동광정밀 기술자와 당황한 한아" loading="lazy" style="object-position:28% 40%">
+          <div class="card"><h3>모나리</h3><span class="role">동광정밀 · 마도공학 기술자</span>
+            <p>을지로의 공방 동광정밀의 기술자. 천재 매드 사이언티스트이자 기계 오타쿠로, 여소설과는 동갑내기 친구이자, 함께 마도구와 WITCH OS를 만들어 온 오랜 동업자다. 등롱과 핸드폰이 고장 나면 한아는 이 사람을 찾아간다.</p><p>십대 소녀처럼 보이지만, 놀랍게도 50대. 그 비밀은 오래전 여소설과 거래한 어떤 약에 있다.</p><p>영춘당에 드나드는 남자들과 한아의 일에 관심이 많다. 여소설이 떠난 뒤로는 혼자 남은 한아를 마음으로나마 응원하고 지켜 주려 한다.</p></div>
+        </article>
+        <article class="who rv">
+          <img src="img/cg-fox.jpg?v=1130" alt="비 오는 밤, 젖은 바닥에서 금빛 눈으로 올려다보며 고개를 갸웃하는 흰 여우" loading="lazy" style="object-position:38% 30%">
+          <div class="card"><h3>흰 여우</h3><span class="role">한아를 돕는 신</span>
+            <p>마녀의 옛이야기를 들려주는 흰 여우. 한아가 위기에 처할 때마다 어디선가 나타나더니, 결국 영춘당에 눌러붙어 한아의 곁을 지키게 되었다.</p><p>아주 오래전부터 이 땅에 있어 온 옛 신이라는데, 어떤 신인지는 아무도 모른다.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="divider"><i></i></div>
+
+  <!-- 낮과 밤 -->
+  <section id="daynight">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="cap">Day &amp; Night</span>
+        <h2>낮에는 한약방, 밤에는 어둠의 약방</h2>
+        <span class="en">An apothecary by day, a darker one by night</span>
+      </div>
+      <div class="daynight">
+        <article class="side day rv">
+          <div class="shot frame"><img src="img/counter-day.jpg" alt="영춘당 안. 약장과 찻잔이 놓인 나무 카운터" loading="lazy"></div>
+          <h3>낮 · 영춘당</h3>
+          <span class="en">By day — Yeongchundang</span>
+          <p>을지로 뒷골목의 오래된 한약방. 낮에는 평범한 한약방과 찻집을 겸하고, 손님의 이야기를 들으며 어떤 약을 지을지 정한다. 간판은 해질녘에 바꿔 단다.</p>
+          <span class="tag">영춘당 · 남색과 금, 한지</span>
+        </article>
+        <article class="side night rv">
+          <div class="shot nacre"><img src="img/play-tree.jpg" alt="심연 속 지하 광장. 거대한 버드나무 뿌리 아래 등롱을 든 한아" loading="lazy"></div>
+          <h3>밤 · 어둠의 약방</h3>
+          <span class="en">By night — the Dark Apothecary</span>
+          <p>해질녘 간판을 바꿔 달면 영춘당은 다른 집이 된다. 밤에는 낮에 올 수 없는 특별한 손님을 받고, 혼초로 마법의 약을 짓는다. 그 약에 필요한 재료와 손님을 낫게 할 단서는 심연에 있다. 한아는 스승이 남긴 WITCH OS와 등롱을 들고 심연으로 내려간다.</p>
+          <span class="tag">WITCH OS · 검정 칠과 자개</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><i></i></div>
+
+  <!-- 플레이 -->
+  <section id="play">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="cap">How to Play</span>
+        <h2>듣고, 캐고, 짓는다</h2>
+        <span class="en">Listen, gather, brew</span><br>
+        <span class="demo"><i></i>전시 데모에서 해 볼 수 있어요</span>
+      </div>
+      <div class="steps">
+        <article class="step rv">
+          <div class="frame"><img src="img/play-listen.jpg?v=1130" alt="게임 화면 — 영춘당 카운터에서 차유겸과 마주한 한아, 아래에 대사창" loading="lazy"></div>
+          <span class="no">01</span>
+          <h3>듣는다<small>Listen</small></h3>
+          <p>영춘당을 찾아온 손님의 이야기를 듣고, 정말 필요한 것이 무엇인지 진단한다. 원하는 것과 필요한 것은 다를 수 있다.</p>
+        </article>
+        <article class="step rv">
+          <div class="nacre"><img src="img/play-plaza.jpg" alt="심연의 지하 광장을 걷는 픽셀 한아" loading="lazy"></div>
+          <span class="no">02</span>
+          <h3>내려간다<small>Descend</small></h3>
+          <p>도시의 잊힌 자리에 열린 심연으로 내려가, 아직 떠나지 못한 원혼의 이야기를 듣는다. 그 사연이 손님의 일을 푸는 단서가 된다.</p>
+        </article>
+        <article class="step rv">
+          <div class="nacre"><img src="img/play-shop.jpg" alt="심연 속 상점에서 재료를 찾는 한아" loading="lazy"></div>
+          <span class="no">03</span>
+          <h3>캔다<small>Gather</small></h3>
+          <p>혼초와 재료를 캐면서 기억의 조각을 함께 줍는다. 다 가져올 수는 없다. 무엇을 두고 오느냐도 선택이다.</p>
+        </article>
+        <article class="step rv">
+          <div class="frame"><img src="img/play-craft.jpg" alt="조제 화면. 절구에 약재를 넣고 빻는다" loading="lazy"></div>
+          <span class="no">04</span>
+          <h3>짓는다<small>Brew</small></h3>
+          <p>진단과 단서를 모아 약을 정하고, 절구에 빻고 체로 치고 환을 빚어 손님에게 건넨다.</p>
+        </article>
+      </div>
+      <div class="chapters-head rv">
+        <span class="cap">Demo Chapters</span>
+        <h3>전시 데모 열 장</h3>
+      </div>
+      <ol class="chapters rv">
+        <li><img src="img/ch1.jpg" alt="" loading="lazy"><span class="n">01</span><b>마녀의 옛이야기</b></li>
+        <li><img src="img/ch2.jpg" alt="" loading="lazy"><span class="n">02</span><b>프롤로그</b><small>사장님이 떠난 아침</small></li>
+        <li><img src="img/ch3.jpg" alt="" loading="lazy"><span class="n">03</span><b>차유겸의 의뢰</b><small>마주하고 싶지 않은 첫 손님</small></li>
+        <li><img src="img/ch4.jpg" alt="" loading="lazy"><span class="n">04</span><b>마녀의 마음가짐</b><small>등롱, 핸드폰, 모자를 챙겨라</small></li>
+        <li><img src="img/ch5.jpg" alt="" loading="lazy"><span class="n">05</span><b>심야의 채집</b></li>
+        <li><img src="img/ch6.jpg" alt="" loading="lazy"><span class="n">06</span><b>심연</b><small>「청계지하센터」</small></li>
+        <li><img src="img/ch7.jpg" alt="" loading="lazy"><span class="n">07</span><b>무당 오 단</b><small>드러난 백한아의 비밀</small></li>
+        <li><img src="img/ch8.jpg" alt="" loading="lazy"><span class="n">08</span><b>약 조제</b><small>명경의 환</small></li>
+        <li><img src="img/ch9.jpg" alt="" loading="lazy"><span class="n">09</span><b>영춘당의 마녀</b><small>심연에서 도착한 메시지</small></li>
+        <li><img src="img/ch10.jpg" alt="" loading="lazy"><span class="n">10</span><b>한태산</b><small>어린 시절의 기억</small></li>
+      </ol>
+      <p class="later rv">누구에게 어떤 약을 지어 줄지, 그 선택으로 갈라지는 이야기는 가을부터 시작됩니다.</p>
+      <p class="cairn rv">심연에서 나가는 방법은 돌탑을 쌓는 것이다.<br>돌탑은 기릴 때 세우는 것이므로, 기려야만 나갈 수 있다.
+        <span class="en">The way out is a cairn — and a cairn is raised to remember.</span></p>
+    </div>
+  </section>
+
+
+  <!-- 전시 · 크레딧 -->
+  <section id="info">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="cap">Exhibition</span>
+        <h2>전시에서 플레이하기</h2>
+        <span class="en">Play it at the exhibition</span>
+      </div>
+      <div class="info">
+        <div class="rv">
+          <dl>
+            <dt>전시</dt><dd>다시 열린 세계 <span class="sub">KKAI LAB WORLD TEAM</span></dd>
+            <dt>기간</dt><dd>2026년 12월 3일(목) – 12월 6일(일)</dd>
+            <dt>장소</dt><dd>JCC재능문화센터 2층 전시장 <span class="sub">(구 JCC아트센터) 서울시 종로구 창경궁로35길 29</span></dd>
+            <dt>관람</dt><dd>무료</dd>
+            <dt>형식</dt><dd>전시용 데모 플레이</dd>
+          </dl>
+        </div>
+        <div class="credit frame rv">
+          <p><b>디렉터 · 시나리오 · 개발</b>이혜연</p>
+          <p><b>주최</b>문화체육관광부 · 한국콘텐츠진흥원</p>
+          <p><b>주관</b>한국예술종합학교 산학협력단 카이랩</p>
+          <p style="margin:0">한국콘텐츠진흥원 〈2026년 AI특화 전문인 양성지원〉 사업</p>
+          <div class="logos"><img src="img/logo-kocca-w.png" alt="한국콘텐츠진흥원"><img src="img/logo-kailab-w.png" alt="카이랩 KKAI LAB"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<!-- Footer -->
-<footer class="border-t border-secondary/20 bg-black/80 backdrop-blur-md relative z-10">
-<div class="w-full px-6 md:px-margin-page py-20 md:py-section-gap max-w-[1200px] mx-auto">
-<div class="flex flex-col md:flex-row md:justify-between md:items-center gap-8">
-<div class="font-headline-md text-headline-sm md:text-headline-md text-secondary tracking-widest whitespace-nowrap">
-                    THE WITCH'S APOTHECARY
-                </div>
-<nav class="flex flex-wrap gap-x-10 gap-y-3">
-<a class="whitespace-nowrap text-on-surface-variant hover:text-secondary transition-colors font-label-caps text-label-caps underline-offset-4 hover:underline" href="#the-abyss">THE ABYSS</a>
-<a class="whitespace-nowrap text-on-surface-variant hover:text-secondary transition-colors font-label-caps text-label-caps underline-offset-4 hover:underline" href="#the-loop">THE LOOP</a>
-<a class="whitespace-nowrap text-on-surface-variant hover:text-secondary transition-colors font-label-caps text-label-caps underline-offset-4 hover:underline" href="#the-choice">THE CHOICE</a>
-<a class="whitespace-nowrap text-on-surface-variant hover:text-secondary transition-colors font-label-caps text-label-caps underline-offset-4 hover:underline" href="#the-roots">THE ROOTS</a>
-<a class="whitespace-nowrap text-on-surface-variant hover:text-secondary transition-colors font-label-caps text-label-caps underline-offset-4 hover:underline" href="#top">TOP</a>
-</nav>
-</div>
-<div class="mt-12 pt-8 border-t border-secondary/10 font-body-md text-body-md text-on-surface-variant opacity-60">
-                © 2026 The Witch's Apothecary · 마녀의 약방. A Korean shamanic noir, in development.
-            </div>
-</div>
+
+<footer>
+  <img src="img/logo.png" alt="마녀의 한약방">
+  <small>THE WITCH'S APOTHECARY · © 2026 이혜연</small>
 </footer>
+
 <script>
-/* ---------------------------------------------------------------
-   Falling shell shards.
-   One rule set, randomness only inside it:
-   - three depth layers; size, speed, opacity and sway all follow depth
-   - each shard is a cut lozenge, never a dot
-   - colour comes from a fixed five-tone shell palette
-   - brightness follows the spin angle, the way real nacre flares
-     when it turns to face the light
---------------------------------------------------------------- */
+/* 머리 — 첫 화면을 지나면 내려온다 */
 (function () {
-    var canvas = document.getElementById('najeon-fall');
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('top-bar');
+  function f() { bar.classList.toggle('on', window.scrollY > window.innerHeight * 0.6); }
+  window.addEventListener('scroll', f, { passive: true }); f();
+})();
 
-    var PALETTE = [
-        [234, 193, 102],   // gold leaf
-        [205, 193, 229],   // pale violet
-        [168, 214, 220],   // pale aqua
-        [244, 214, 224],   // shell pink
-        [255, 255, 255]    // white flare
-    ];
-
-    // depth layer: how many, how big, how fast (px/sec), base opacity, sway width
-    var LAYERS = [
-        { count: 150, size: [0.5, 1.1], speed: [5, 10],  alpha: 0.55, sway: 5,  spin: [2.2, 4.5] },
-        { count: 80,  size: [1.1, 2.2], speed: [10, 18], alpha: 0.75, sway: 9,  spin: [1.6, 3.4] },
-        { count: 26,  size: [2.2, 3.8], speed: [18, 30], alpha: 0.95, sway: 14, spin: [1.0, 2.4] }
-    ];
-
-    var shards = [];
-    var w = 0, h = 0, dpr = 1;
-
-    function rand(a, b) { return a + Math.random() * (b - a); }
-
-    function makeShard(layer, seeded) {
-        var shortSide = rand(layer.size[0], layer.size[1]);
-        var rate = rand(layer.spin[0], layer.spin[1]);
-        return {
-            x: Math.random() * w,
-            y: seeded ? Math.random() * h : -20,
-            half: shortSide,
-            ratio: rand(1.3, 2.1),            // lozenges are always taller than wide
-            speed: rand(layer.speed[0], layer.speed[1]),
-            alpha: layer.alpha,
-            sway: layer.sway,
-            phase: Math.random() * Math.PI * 2,
-            swayRate: rand(0.25, 0.55),
-            spin: Math.random() * Math.PI,
-            spinRate: Math.random() < 0.5 ? -rate : rate,
-            colour: PALETTE[(Math.random() * PALETTE.length) | 0]
-        };
-    }
-
-    function build() {
-        shards = [];
-        var density = Math.min(1, w / 1280);   // fewer shards on narrow screens
-        LAYERS.forEach(function (layer) {
-            var n = Math.max(4, Math.round(layer.count * density));
-            for (var i = 0; i < n; i++) shards.push(makeShard(layer, true));
-        });
-    }
-
-    function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        // fall back to the viewport if the stylesheet has not landed yet
-        w = canvas.clientWidth || window.innerWidth;
-        h = canvas.clientHeight || window.innerHeight;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        build();
-        if (reduceMotion) still();
-    }
-
-    function still() {
-        ctx.clearRect(0, 0, w, h);
-        shards.forEach(draw);
-    }
-
-    function draw(s) {
-        // nacre catches the light only as it turns face-on, then drops out again.
-        // the cubed falloff is what makes it read as glitter rather than snow.
-        var face = Math.abs(Math.cos(s.spin));
-        var a = s.alpha * (0.06 + 0.94 * face * face * face);
-        if (a < 0.02) return;
-
-        var c = s.colour;
-        var long = s.half * s.ratio;
-        var x = s.x + Math.sin(s.phase) * s.sway;
-
-        ctx.save();
-        ctx.translate(x, s.y);
-        ctx.rotate(s.spin * 0.6);
-        ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')';
-        ctx.beginPath();
-        ctx.moveTo(0, -long);
-        ctx.lineTo(s.half, 0);
-        ctx.lineTo(0, long);
-        ctx.lineTo(-s.half, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-
-        // the biggest flakes throw a little halo at the top of their flare
-        if (s.half > 2 && a > 0.55) {
-            ctx.beginPath();
-            ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a * 0.14).toFixed(3) + ')';
-            ctx.arc(x, s.y, s.half * 2.6, 0, Math.PI * 2);
-            ctx.fill();
-        }
-    }
-
-    var last = 0;
-    function frame(now) {
-        var dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
-        last = now;
-        ctx.clearRect(0, 0, w, h);
-        for (var i = 0; i < shards.length; i++) {
-            var s = shards[i];
-            s.y += s.speed * dt;
-            s.phase += s.swayRate * dt;
-            s.spin += s.spinRate * dt;
-            if (s.y - s.half * s.ratio > h) {
-                s.y = -s.half * s.ratio;
-                s.x = Math.random() * w;
-            }
-            draw(s);
-        }
-        requestAnimationFrame(frame);
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-    // the CDN stylesheet can land after this script runs; re-measure once it has
-    window.addEventListener('load', resize);
-
-    if (reduceMotion) {
-        still();   // hold a scatter rather than animating
-    } else {
-        // a backgrounded tab freezes the clock; drop the stale gap on return
-        document.addEventListener('visibilitychange', function () {
-            if (!document.hidden) last = 0;
-        });
-        requestAnimationFrame(frame);
-    }
+/* 나타나기 */
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
 })();
 
 /* ---------------------------------------------------------------
-   Sound. Nothing is downloaded — the page builds the tone itself.
-
-   The witch's life, as a quiet snowy night. A warm low pad drifts
-   through an unresolved A-minor — the constant pull toward the one
-   she is trying to cross to. Now and then a single low felt-piano
-   note is set down and left to fade: a thing witnessed at the bottom
-   of someone's abyss. Sometimes two notes lean together in a minor
-   step — the ache of growing attached to what she came to take.
-   And rarely, far underneath, a dissonant shadow tone swells and
-   dies away: the master she may yet become, the residue settling in
-   the jar. Warmth and dread in the same still air. No high or bright
-   notes, nothing that leaps. Off until asked for.
+   나전 조각이 떨어진다 (옛 페이지에서 가져옴).
+   깊이 세 겹 — 크기·속도·투명도·흔들림이 깊이를 따른다.
+   조각은 마름모, 빛은 돌 때 앞을 볼 때만 번쩍인다.
 --------------------------------------------------------------- */
 (function () {
-    var btn = document.getElementById('sound-toggle');
-    if (!btn || !(window.AudioContext || window.webkitAudioContext)) {
-        if (btn) btn.style.display = 'none';
-        return;
-    }
-
-    var iconOn = document.getElementById('sound-icon-on');
-    var iconOff = document.getElementById('sound-icon-off');
-    var label = document.getElementById('sound-label');
-
-    var actx = null, master = null, delay = null, pianoBus = null;
-    var padTimer = null, pianoTimer = null, shadowTimer = null, playing = false;
-    var A = 220;                                     // A3
-
-    // the pull toward the lost one — an A-minor that keeps refusing to resolve
-    var PAD_CHORDS = [
-        [0, 3, 7],      // Am
-        [0, 3, 7],
-        [-2, 3, 7],     // over G below
-        [-5, 0, 3],     // over E below
-        [0, 3, 5]       // suspended, hollow
-    ];
-    var chordIndex = 0;
-
-    // a long warm pad tone — soft, slow to swell, slow to leave
-    function padTone(freq, level, rise, hold, fall, dest) {
-        var t = actx.currentTime;
-        var g = actx.createGain();
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(level, t + rise);
-        g.gain.setValueAtTime(level, t + rise + hold);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + rise + hold + fall);
-        g.connect(dest);
-        [1, 1.005].forEach(function (m, i) {
-            var o = actx.createOscillator();
-            o.type = i === 0 ? 'sine' : 'triangle';
-            o.frequency.value = freq * m;
-            o.connect(g);
-            o.start(t);
-            o.stop(t + rise + hold + fall + 0.1);
-        });
-    }
-
-    function padStep() {
-        var chord = PAD_CHORDS[chordIndex % PAD_CHORDS.length];
-        chordIndex++;
-        chord.forEach(function (n, i) {
-            var freq = (A / 2) * Math.pow(2, n / 12);
-            setTimeout(function () {
-                if (actx) padTone(freq, 0.06, 5, 5, 9, master);
-            }, i * 500);
-        });
-        padTimer = setTimeout(padStep, 11000 + Math.random() * 3000);
-    }
-
-    // a single felt piano note, low and warm, no bright partials
-    function key(freq, level) {
-        var t = actx.currentTime;
-        var lp = actx.createBiquadFilter();
-        lp.type = 'lowpass';
-        lp.frequency.value = freq * 3;
-        lp.Q.value = 0.3;
-        lp.connect(pianoBus);
-        [
-            { ratio: 1,   gain: 1,    decay: 5 },
-            { ratio: 2.0, gain: 0.18, decay: 2.6 }
-        ].forEach(function (p) {
-            var o = actx.createOscillator();
-            o.type = 'sine';
-            o.frequency.value = freq * p.ratio;
-            var g = actx.createGain();
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(level * p.gain, t + 0.02);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + p.decay);
-            o.connect(g); g.connect(lp);
-            o.start(t);
-            o.stop(t + p.decay + 0.1);
-        });
-    }
-
-    // hand-written phrases, all in A minor, all sinking rather than climbing.
-    // each note is [semitones-from-A3, beats]. nothing rises past the octave,
-    // so it stays low and mournful. the flat sixth (8) is the ache.
-    var BEAT = 640;                                  // ms per beat — slow
-    var PHRASES = [
-        [[7, 1], [5, 1], [3, 1], [2, 1.5], [0, 2.5]],            // a falling sigh: E D C B A
-        [[0, 1], [3, 1], [7, 1.5], [5, 1], [3, 1], [0, 2.5]],    // arch up to E, then sink home
-        [[7, 1], [8, 1.5], [7, 1], [3, 1.5], [0, 2.5]],          // the ache: E F E ... C A
-        [[3, 1], [2, 1], [0, 1], [-2, 1.5], [0, 2.5]],           // dip below the root and return
-        [[12, 1], [10, 1], [7, 1.5], [3, 1], [0, 2.5]],          // an octave sigh: A G E C A
-        [[7, 1.5], [8, 1], [5, 1], [3, 1], [2, 1], [0, 2.5]]     // E F D C B A — a slow collapse
-    ];
-    var lastPhrase = -1;
-
-    function playPhrase() {
-        var idx = (Math.random() * PHRASES.length) | 0;
-        if (idx === lastPhrase) idx = (idx + 1) % PHRASES.length;   // don't repeat
-        lastPhrase = idx;
-        var phrase = PHRASES[idx];
-
-        var t = 0;
-        phrase.forEach(function (n) {
-            var freq = A * Math.pow(2, n[0] / 12);
-            var delay = t;
-            setTimeout(function () {
-                if (actx) key(freq, 0.12 + Math.random() * 0.03);
-            }, delay);
-            t += n[1] * BEAT * (0.94 + Math.random() * 0.14);       // slight rubato
-        });
-
-        // rest, then the next phrase — the silence between is part of it
-        pianoTimer = setTimeout(playPhrase, t + 4200 + Math.random() * 4000);
-    }
-
-    // the shadow — the master she may become, the residue in the jar.
-    // a low tone a flat-second under the root, quiet, swelling and dying,
-    // grinding faintly against the drone. rare, never named.
-    function shadowStep() {
-        if (actx) {
-            var freq = (A / 4) * Math.pow(2, 1 / 12);    // b2 below root, deep down
-            padTone(freq, 0.03, 7, 4, 11, master);
-        }
-        shadowTimer = setTimeout(shadowStep, 26000 + Math.random() * 16000);
-    }
-
-    function start() {
-        actx = new (window.AudioContext || window.webkitAudioContext)();
-
-        master = actx.createGain();
-        master.gain.setValueAtTime(0.0001, actx.currentTime);
-        master.gain.exponentialRampToValueAtTime(0.6, actx.currentTime + 4);
-        master.connect(actx.destination);
-
-        // long, soft, dark reverb — holds everything in one still haze
-        delay = actx.createDelay(2.0);
-        delay.delayTime.value = 0.55;
-        var feedback = actx.createGain();
-        feedback.gain.value = 0.45;
-        var damp = actx.createBiquadFilter();
-        damp.type = 'lowpass';
-        damp.frequency.value = 1300;
-        var wet = actx.createGain();
-        wet.gain.value = 0.4;
-        delay.connect(damp); damp.connect(feedback); feedback.connect(delay);
-        delay.connect(wet); wet.connect(master);
-
-        pianoBus = actx.createGain(); pianoBus.gain.value = 1;
-        pianoBus.connect(master); pianoBus.connect(delay);
-
-        // low drone: root and fifth, one detuned so the pair beats slowly
-        var filter = actx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 240;
-        var droneGain = actx.createGain();
-        droneGain.gain.value = 0.05;
-        filter.connect(droneGain); droneGain.connect(master);
-        [A / 4, A / 4 * 1.5, A / 4 * 1.005].forEach(function (f, i) {
-            var o = actx.createOscillator();
-            o.type = i === 1 ? 'triangle' : 'sine';
-            o.frequency.value = f;
-            o.connect(filter); o.start();
-        });
-        var lfo = actx.createOscillator();
-        var lfoGain = actx.createGain();
-        lfo.frequency.value = 0.03; lfoGain.gain.value = 0.02;
-        lfo.connect(lfoGain); lfoGain.connect(droneGain.gain); lfo.start();
-
-        chordIndex = 0;
-        padTimer = setTimeout(padStep, 500);
-        pianoTimer = setTimeout(playPhrase, 6000);      // let the bed settle first
-        shadowTimer = setTimeout(shadowStep, 20000);    // the dread comes later
-    }
-
-    function stop() {
-        [padTimer, pianoTimer, shadowTimer].forEach(function (id) { if (id) clearTimeout(id); });
-        padTimer = pianoTimer = shadowTimer = null;
-        if (actx) {
-            var a = actx;
-            master.gain.cancelScheduledValues(a.currentTime);
-            master.gain.setValueAtTime(master.gain.value, a.currentTime);
-            master.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 2.5);
-            setTimeout(function () { a.close(); }, 2700);
-            actx = null; master = null; delay = null; pianoBus = null;
-        }
-    }
-
-    btn.addEventListener('click', function () {
-        playing = !playing;
-        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-        iconOn.classList.toggle('hidden', !playing);
-        iconOff.classList.toggle('hidden', playing);
-        label.textContent = playing ? 'SOUND ON' : 'SOUND OFF';
-        if (playing) start(); else stop();
+  var canvas = document.getElementById('najeon-fall');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PALETTE = [[224,169,74],[214,196,239],[156,217,235],[243,214,224],[255,255,255]];
+  var LAYERS = [
+    { count: 150, size: [0.5, 1.1], speed: [5, 10],  alpha: 0.55, sway: 5,  spin: [2.2, 4.5] },
+    { count: 80,  size: [1.1, 2.2], speed: [10, 18], alpha: 0.75, sway: 9,  spin: [1.6, 3.4] },
+    { count: 26,  size: [2.2, 3.8], speed: [18, 30], alpha: 0.95, sway: 14, spin: [1.0, 2.4] }
+  ];
+  var shards = [], w = 0, h = 0, dpr = 1;
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function makeShard(layer, seeded) {
+    var rate = rand(layer.spin[0], layer.spin[1]);
+    return { x: Math.random() * w, y: seeded ? Math.random() * h : -20, half: rand(layer.size[0], layer.size[1]),
+      ratio: rand(1.3, 2.1), speed: rand(layer.speed[0], layer.speed[1]), alpha: layer.alpha, sway: layer.sway,
+      phase: Math.random() * Math.PI * 2, swayRate: rand(0.25, 0.55), spin: Math.random() * Math.PI,
+      spinRate: Math.random() < 0.5 ? -rate : rate, colour: PALETTE[(Math.random() * PALETTE.length) | 0] };
+  }
+  function build() {
+    shards = [];
+    var density = Math.min(1, w / 1280);
+    LAYERS.forEach(function (layer) {
+      var n = Math.max(4, Math.round(layer.count * density));
+      for (var i = 0; i < n; i++) shards.push(makeShard(layer, true));
     });
+  }
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth || window.innerWidth; h = canvas.clientHeight || window.innerHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); build();
+    if (reduceMotion) still();
+  }
+  function still() { ctx.clearRect(0, 0, w, h); shards.forEach(draw); }
+  function draw(s) {
+    var face = Math.abs(Math.cos(s.spin));
+    var a = s.alpha * (0.06 + 0.94 * face * face * face);
+    if (a < 0.02) return;
+    var c = s.colour, long = s.half * s.ratio, x = s.x + Math.sin(s.phase) * s.sway;
+    ctx.save(); ctx.translate(x, s.y); ctx.rotate(s.spin * 0.6);
+    ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')';
+    ctx.beginPath(); ctx.moveTo(0, -long); ctx.lineTo(s.half, 0); ctx.lineTo(0, long); ctx.lineTo(-s.half, 0); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    if (s.half > 2 && a > 0.55) {
+      ctx.beginPath(); ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a * 0.14).toFixed(3) + ')';
+      ctx.arc(x, s.y, s.half * 2.6, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  var last = 0;
+  function frame(now) {
+    var dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016; last = now;
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < shards.length; i++) {
+      var s = shards[i];
+      s.y += s.speed * dt; s.phase += s.swayRate * dt; s.spin += s.spinRate * dt;
+      if (s.y - s.half * s.ratio > h) { s.y = -s.half * s.ratio; s.x = Math.random() * w; }
+      draw(s);
+    }
+    requestAnimationFrame(frame);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('load', resize);
+  if (reduceMotion) still();
+  else {
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) last = 0; });
+    requestAnimationFrame(frame);
+  }
 })();
+
 </script>
-</body></html>
+</body>
+</html>
